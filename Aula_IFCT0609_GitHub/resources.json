@@ -1,5 +1,19 @@
 [
   {
+    "name": "Vídeo · CPU: núcleos e hilos",
+    "url": "https://www.youtube.com/watch?v=uNz9-99ylMQ",
+    "type": "video",
+    "unit": "UF1287",
+    "description": "Material de apoyo sobre núcleos e hilos del procesador."
+  },
+  {
+    "name": "Vídeo · Recurso complementario de la UF1287",
+    "url": "https://www.youtube.com/watch?v=bxWQSVU3FA8",
+    "type": "video",
+    "unit": "UF1287",
+    "description": "Enlace de YouTube facilitado para la unidad."
+  },
+  {
     "name": "UF1287_Manual_teorico_complementario.pdf",
     "url": "materiales/UF1287_Manual_teorico_complementario.pdf",
     "unit": "UF1287",
