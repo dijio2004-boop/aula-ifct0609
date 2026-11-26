@@ -1,34 +1,52 @@
 [
-    {
-      "name": "Inventario_equipos_componentes_C_UF1286.pdf",
-      "url": "materiales/Inventario_equipos_componentes_C_UF1286.pdf",
-      "unit": "UF1286",
-      "description": "Práctica de inventario de equipos y componentes en C para el alumnado."
-    },
-    {
-      "name": "Manual_complementario_UF1286.pdf",
-      "url": "materiales/Manual_complementario_UF1286.pdf",
-      "unit": "UF1286",
-      "description": "Manual complementario de la UF1286 para preparar el test de repaso."
-    },
-    {
-      "name": "Infografia_Compilar_y_ejecutar_en_C_con_GCC.png",
-      "url": "materiales/Infografia_Compilar_y_ejecutar_en_C_con_GCC.png",
-      "unit": "UF1286",
-      "description": "Infografía sobre cómo compilar y ejecutar un programa en C con GCC."
-    },
-    {
-      "name": "Repaso_sintaxis_funciones_C_UF1286.pdf",
-      "url": "materiales/Repaso_sintaxis_funciones_C_UF1286.pdf",
-      "unit": "UF1286",
-      "description": "Guía actualizada de sintaxis y funciones de C, con fgets y recorrido de directorios."
-    },
-    {
-      "name": "Test_manual_complementario_UF1286.pdf",
-      "url": "materiales/Test_manual_complementario_UF1286.pdf",
-      "unit": "UF1286",
-      "description": "30 preguntas sobre el manual complementario de la UF1286. Material del alumnado sin soluciones."
-    },
+  {
+    "name": "UF1287_Manual_teorico_complementario.pdf",
+    "url": "materiales/UF1287_Manual_teorico_complementario.pdf",
+    "unit": "UF1287",
+    "description": "Manual teórico sobre el núcleo y los controladores."
+  },
+  {
+    "name": "UF1287_Manual_del_alumnado.pdf",
+    "url": "materiales/UF1287_Manual_del_alumnado.pdf",
+    "unit": "UF1287",
+    "description": "Manual del alumnado con prácticas en Linux."
+  },
+  {
+    "name": "UF1287_Infografias_de_aula.pdf",
+    "url": "materiales/UF1287_Infografias_de_aula.pdf",
+    "unit": "UF1287",
+    "description": "Cuatro infografías para acompañar las explicaciones."
+  },
+  {
+    "name": "Inventario_equipos_componentes_C_UF1286.pdf",
+    "url": "materiales/Inventario_equipos_componentes_C_UF1286.pdf",
+    "unit": "UF1286",
+    "description": "Práctica de inventario de equipos y componentes en C para el alumnado."
+  },
+  {
+    "name": "Manual_complementario_UF1286.pdf",
+    "url": "materiales/Manual_complementario_UF1286.pdf",
+    "unit": "UF1286",
+    "description": "Manual complementario de la UF1286 para preparar el test de repaso."
+  },
+  {
+    "name": "Infografia_Compilar_y_ejecutar_en_C_con_GCC.png",
+    "url": "materiales/Infografia_Compilar_y_ejecutar_en_C_con_GCC.png",
+    "unit": "UF1286",
+    "description": "Infografía sobre cómo compilar y ejecutar un programa en C con GCC."
+  },
+  {
+    "name": "Repaso_sintaxis_funciones_C_UF1286.pdf",
+    "url": "materiales/Repaso_sintaxis_funciones_C_UF1286.pdf",
+    "unit": "UF1286",
+    "description": "Guía actualizada de sintaxis y funciones de C, con fgets y recorrido de directorios."
+  },
+  {
+    "name": "Test_manual_complementario_UF1286.pdf",
+    "url": "materiales/Test_manual_complementario_UF1286.pdf",
+    "unit": "UF1286",
+    "description": "30 preguntas sobre el manual complementario de la UF1286. Material del alumnado sin soluciones."
+  },
   {
     "name": "Arrays_15_ejercicios_alumnado_UF1286.pdf",
     "url": "materiales/Arrays_15_ejercicios_alumnado_UF1286.pdf",
