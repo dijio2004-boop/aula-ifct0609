@@ -1,5 +1,19 @@
 [
+    {
+    "name": "Vídeo de clase del 27 de noviembre · 1",
+    "url": "https://www.youtube.com/watch?v=2vD1mlHifZU",
+    "type": "video",
+    "unit": "UF1287",
+    "description": "Vídeo visto en clase el 27 de noviembre de 2026."
+  },
   {
+    "name": "Vídeo de clase del 27 de noviembre · 2",
+    "url": "https://www.youtube.com/watch?v=ZK_7W7eceIQ",
+    "type": "video",
+    "unit": "UF1287",
+    "description": "Vídeo visto en clase el 27 de noviembre de 2026."
+  },
+{
     "name": "Vídeo · CPU: núcleos e hilos",
     "url": "https://www.youtube.com/watch?v=uNz9-99ylMQ",
     "type": "video",
