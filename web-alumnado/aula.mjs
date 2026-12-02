@@ -1,6 +1,6 @@
 import { modules, scopes, organization, types } from './course.mjs';
 import { resources } from './materials.mjs';
-import { renderLearning } from './aprendizaje.mjs';
+import { renderLearning } from './aprendizaje.mjs?v=d2ac29e';
 
 const icons = {
   terminal: '<path d="m5 7 5 5-5 5m8 0h6"/>',
@@ -161,20 +161,19 @@ function quickCard(destination, glyph, caption, detail) {
     '<span><strong>' + caption + '</strong><small>' + detail + '</small></span></a>';
 }
 
-function showReviewTests() {
+function reviewTestsSection(unit = '') {
   const tests = resources.filter(resource =>
-    resource.kind === 'evaluaciones' && /^test\b/i.test(resource.title)
+    resource.kind === 'evaluaciones' && /^test\b/i.test(resource.title) && (!unit || resource.unit === unit)
   );
-  if (!tests.length) return;
+  if (!tests.length) return '';
 
   const cards = tests.map(test =>
     quickCard(escapeHtml(test.url), 'clipboard', escapeHtml(test.title),
       escapeHtml([test.module, test.unit, test.format].filter(Boolean).join(' · ')))
   ).join('');
-  view.insertAdjacentHTML('afterbegin',
-    '<section class="home-section" aria-labelledby="review-tests-title">' +
+  return '<section class="home-section" aria-labelledby="review-tests-title">' +
     '<div class="section-head"><h2 id="review-tests-title">Test de repaso en PDF</h2></div>' +
-    '<div class="home-links">' + cards + '</div></section>');
+    '<div class="home-links">' + cards + '</div></section>';
 }
 
 function renderHome() {
@@ -222,7 +221,7 @@ function renderCatalog() {
 
   view.innerHTML = '<header class="catalog-header">' + (pretitle ? '<p class="eyebrow">' + escapeHtml(pretitle) + '</p>' : '') +
     '<h1>' + escapeHtml(heading) + '</h1>' + (description ? '<p>' + escapeHtml(description) + '</p>' : '') + '</header>' +
-    unitLinks + learningLinks + modulePractice +
+    unitLinks + learningLinks + modulePractice + (unit ? reviewTestsSection(unit.id) : '') +
     '<section class="filters" aria-label="Buscar y filtrar materiales">' +
     '<div class="field"><label for="search">Buscar</label><div class="input-wrap search-wrap">' + icon('search') +
     '<input type="search" id="search" placeholder="Título, tema o código" autocomplete="off" maxlength="150"></div></div>' +
@@ -346,7 +345,7 @@ function render() {
   else if (route.page === 'alumnado') renderCatalog();
   else {
     renderLearning(view, route, escapeHtml);
-    if (route.page === 'autoevaluacion') showReviewTests();
+    if (route.page === 'autoevaluacion') view.insertAdjacentHTML('afterbegin', reviewTestsSection());
   }
   injectIcons(view);
 }
