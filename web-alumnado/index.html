@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Aula del alumnado del certificado IFCT0609. Materiales, prácticas y evaluaciones de Programación de Sistemas Informáticos.">
+  <title>Aula IFCT0609 · Programación de Sistemas Informáticos</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="aula.css">
+  <script type="module" src="aula.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#inicio">
+      <span class="brand-icon" data-icon="terminal"></span>
+      <span><strong>Aula IFCT0609</strong><small>Programación de sistemas</small></span>
+    </a>
+    <button class="icon-button mobile-toggle" id="mobile-toggle" type="button" aria-controls="sidebar-content" aria-expanded="false">
+      <span data-icon="menu"></span><span class="sr-only">Menú del aula</span>
+    </button>
+    <div class="sidebar-content" id="sidebar-content">
+      <nav aria-label="Aula">
+        <p class="nav-label">Aula</p>
+        <a class="nav-link" data-nav="inicio" href="#inicio"><span data-icon="home"></span>Inicio</a>
+        <a class="nav-link" data-nav="alumnado" href="#alumnado"><span data-icon="books"></span>Materiales</a>
+        <a class="nav-link" data-nav="lecciones" href="#lecciones"><span data-icon="book"></span>Lecciones</a>
+        <a class="nav-link" data-nav="practicas" href="#practicas"><span data-icon="code"></span>Prácticas guiadas</a>
+        <a class="nav-link" data-nav="autoevaluacion" href="#autoevaluacion"><span data-icon="clipboard"></span>Autoevaluación</a>
+      </nav>
+      <nav aria-label="Navegación por módulos">
+        <p class="nav-label">Módulos formativos</p>
+        <div id="module-nav"></div>
+      </nav>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div id="breadcrumbs" class="breadcrumbs" aria-label="Ruta actual"></div>
+      <button class="theme-button" id="theme" type="button"></button>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <noscript>Activa JavaScript para consultar los materiales y utilizar los filtros del aula.</noscript>
+      <div id="view"></div>
+    </main>
+  </div>
+  <dialog id="resource-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-label" id="dialog-label"></p>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <form method="dialog">
+        <button class="icon-button" aria-label="Cerrar vista previa"><span data-icon="close"></span></button>
+      </form>
+    </div>
+    <div class="dialog-preview" id="dialog-preview"></div>
+    <div class="dialog-footer">
+      <a class="button secondary" id="dialog-original" target="_blank" rel="noopener noreferrer">Abrir en otra pestaña</a>
+    </div>
+  </dialog>
+</body>
+</html>
