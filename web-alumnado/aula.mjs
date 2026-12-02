@@ -161,6 +161,22 @@ function quickCard(destination, glyph, caption, detail) {
     '<span><strong>' + caption + '</strong><small>' + detail + '</small></span></a>';
 }
 
+function showReviewTests() {
+  const tests = resources.filter(resource =>
+    resource.kind === 'evaluaciones' && /^test\b/i.test(resource.title)
+  );
+  if (!tests.length) return;
+
+  const cards = tests.map(test =>
+    quickCard(escapeHtml(test.url), 'clipboard', escapeHtml(test.title),
+      escapeHtml([test.module, test.unit, test.format].filter(Boolean).join(' · ')))
+  ).join('');
+  view.insertAdjacentHTML('afterbegin',
+    '<section class="home-section" aria-labelledby="review-tests-title">' +
+    '<div class="section-head"><h2 id="review-tests-title">Test de repaso en PDF</h2></div>' +
+    '<div class="home-links">' + cards + '</div></section>');
+}
+
 function renderHome() {
   view.innerHTML = '<section class="hero" aria-labelledby="course-title">' +
     '<div class="hero-copy"><p class="eyebrow">Certificado profesional · IFCT0609</p>' +
@@ -178,7 +194,7 @@ function renderHome() {
     '</div></section><section class="home-section" aria-labelledby="learning-title"><div class="section-head"><h2 id="learning-title">Aprendizaje y repaso</h2></div><div class="home-links">' +
     quickCard('#lecciones', 'book', 'Lecciones', 'Pseudocódigo, C y Python') +
     quickCard('#practicas', 'code', 'Prácticas guiadas', '12 ejercicios con comprobaciones') +
-    quickCard('#autoevaluacion', 'clipboard', 'Autoevaluación', '30 preguntas de repaso') +
+    quickCard('#autoevaluacion', 'clipboard', 'Autoevaluación', 'Test en PDF y cuestionario interactivo') +
     '</div></section><p class="practice-note"><strong>MP0274</strong> · 80 h de prácticas profesionales no laborales. Duración total del certificado: 590 h.</p>';
 }
 
@@ -328,7 +344,10 @@ function render() {
   renderNavigation();
   if (route.page === 'inicio') renderHome();
   else if (route.page === 'alumnado') renderCatalog();
-  else renderLearning(view, route, escapeHtml);
+  else {
+    renderLearning(view, route, escapeHtml);
+    if (route.page === 'autoevaluacion') showReviewTests();
+  }
   injectIcons(view);
 }
 
