@@ -1316,5 +1316,53 @@ export const resources = [
     "format": "PDF",
     "url": "materiales/UF1287/uf1287-test-de-repaso-30-preguntas.pdf",
     "preview": true
+  },
+  {
+    "id": "uf1287-test-a",
+    "title": "Test de repaso de la UF1287 · A",
+    "description": "Funcionamiento de controladores y dispositivos. 30 preguntas con cuatro opciones.",
+    "original": "UF1287_Test_A.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1287/UF1287_Test_A.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1287-test-b",
+    "title": "Test de repaso de la UF1287 · B",
+    "description": "Almacenamiento, sistemas de ficheros y comunicaciones. 30 preguntas con cuatro opciones.",
+    "original": "UF1287_Test_B.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1287/UF1287_Test_B.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1287-test-c",
+    "title": "Test de repaso de la UF1287 · C",
+    "description": "Interfaces, seguridad y compatibilidad en Linux y Windows. 30 preguntas con cuatro opciones.",
+    "original": "UF1287_Test_C.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1287/UF1287_Test_C.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1287-test-d",
+    "title": "Test de repaso de la UF1287 · D",
+    "description": "Pruebas, diagnóstico y despliegue. 30 preguntas con cuatro opciones.",
+    "original": "UF1287_Test_D.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1287/UF1287_Test_D.pdf",
+    "preview": true
   }
 ];
