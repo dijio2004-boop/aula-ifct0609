@@ -1364,5 +1364,17 @@ export const resources = [
     "format": "PDF",
     "url": "materiales/UF1287/UF1287_Test_D.pdf",
     "preview": true
+  },
+  {
+    "id": "uf1287-practicas-02",
+    "title": "Cuatro ejercicios prácticos de la UF1287 · Serie 2",
+    "description": "Cola de muestras, configuración de sensores, análisis de una traza de E/S y suspensión de una impresora.",
+    "original": "UF1287_Cuatro_ejercicios_practicos_02.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "ejercicios",
+    "format": "PDF",
+    "url": "materiales/UF1287/UF1287_Cuatro_ejercicios_practicos_02.pdf",
+    "preview": true
   }
 ];
