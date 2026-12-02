@@ -1,0 +1,19 @@
+
+Principales carpetas del sistema
+
+• / (Raíz): Es el directorio principal que contiene a todos los demás directorios y particiones del sistema.
+• /bin: Almacena los binarios y comandos esenciales del sistema (como ls, cp, mv) necesarios para todos los usuarios.
+• /boot: Guarda los archivos de arranque del sistema y del gestor GRUB.
+• /dev: Contiene los archivos de dispositivos de hardware y discos.
+• /etc: Aloja los archivos de configuración general del sistema y de los programas instalados.
+• /home: Contiene las carpetas personales de cada usuario (documentos, descargas, escritorio).
+• /lib y /lib64: Guarda las bibliotecas esenciales que los programas en /bin y /sbin necesitan para funcionar.
+• /media y /mnt: Puntos de montaje temporales para unidades extraíbles como memorias USB, discos externos o CD.
+• /opt: Almacena software adicional o paquetes instalados de forma independiente.
+• /proc y /sys: Directorios virtuales que proveen información del núcleo (kernel) y de los procesos en ejecución.
+• /root: Es la carpeta personal del usuario administrador (superusuario).
+• /sbin: Contiene los binarios de administración del sistema (reservados para el usuario root).
+• /srv: Almacena datos específicos de servicios del sistema (como servidores web o FTP).
+• /tmp: Directorio para archivos temporales que suelen borrarse al reiniciar el equipo.
+• /usr: Contiene aplicaciones, utilidades y ficheros secundarios de los usuarios.
+• /var: Guarda archivos que cambian de tamaño constantemente, como registros del sistema (logs) o colas de correo
