@@ -120,12 +120,13 @@ function showQuiz(root, escape) {
   const validAnswer = index => Number.isInteger(answers[index]) && answers[index] >= 0 && answers[index] < 4;
   root.innerHTML = heading('Autoevaluación de 30 preguntas', 'Repaso de fundamentos, servicios y componentes. Elige una opción por pregunta. Tus respuestas se guardan en este navegador.') +
     '<form id="self-check" class="practice-list">' + quiz.map((item, index) =>
-      '<fieldset class="learning-card quiz-question"><legend>' + (index + 1) + '. ' + escape(item.question) + '</legend>' +
+      '<div class="learning-card" role="group" aria-labelledby="quiz-question-' + index + '">' +
+      '<h2 id="quiz-question-' + index + '">' + (index + 1) + '. ' + escape(item.question) + '</h2>' +
       item.options.map((option, optionIndex) =>
         '<label class="quiz-option"><input type="radio" name="q' + index + '" value="' + optionIndex + '"' +
         (validAnswer(index) && answers[index] === optionIndex ? ' checked' : '') + '><span>' +
         'ABCD'[optionIndex] + '. ' + escape(option) + '</span></label>'
-      ).join('') + '</fieldset>'
+      ).join('') + '</div>'
     ).join('') +
     '<div class="learning-actions"><button type="submit" class="button primary">Corregir autoevaluación</button>' +
     '<button type="button" class="button secondary" id="reset-quiz">Reiniciar respuestas</button></div></form>' +
