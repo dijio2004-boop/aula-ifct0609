@@ -1376,5 +1376,17 @@ export const resources = [
     "format": "PDF",
     "url": "materiales/UF1287/UF1287_Cuatro_ejercicios_practicos_02.pdf",
     "preview": true
+  },
+  {
+    "id": "uf1287-practica-de-prueba",
+    "title": "Práctica de prueba · Lectura de un sensor",
+    "description": "Seguimiento y cálculo de tiempos de una lectura simulada.",
+    "original": "UF1287_Practica_de_prueba.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "ejercicios",
+    "format": "PDF",
+    "url": "materiales/UF1287/UF1287_Practica_de_prueba.pdf",
+    "preview": true
   }
 ];
