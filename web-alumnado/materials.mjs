@@ -1291,19 +1291,9 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1287/uf1287-ejercicios-adicionales-alumnado.pdf",
-    "preview": true
-  },
-  {
-    "id": "uf1287-ejercicios-adicionales-alumnado-docx",
-    "title": "Cuatro ejercicios adicionales de la UF1287 · Word editable",
-    "description": "Diagnóstico de dispositivos, compatibilidad del controlador, lectura por bloques y resolución de incidencias.",
-    "original": "UF1287_Ejercicios_adicionales_alumnado.docx",
-    "module": "MF0964_3",
-    "unit": "UF1287",
-    "kind": "ejercicios",
-    "format": "DOCX",
-    "url": "materiales/UF1287/uf1287-ejercicios-adicionales-alumnado.docx",
-    "preview": false
+    "preview": true,
+    "wordUrl": "materiales/UF1287/uf1287-ejercicios-adicionales-alumnado.docx",
+    "wordOriginal": "UF1287_Ejercicios_adicionales_alumnado.docx"
   },
   {
     "id": "uf1287-actividad-evaluable-1-enunciado",
@@ -1387,19 +1377,9 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1287/UF1287_Cuatro_ejercicios_practicos_02.pdf",
-    "preview": true
-  },
-  {
-    "id": "uf1287-practicas-02-docx",
-    "title": "Cuatro ejercicios prácticos de la UF1287 · Serie 2 · Word editable",
-    "description": "Cola de muestras, configuración de sensores, análisis de una traza de E/S y suspensión de una impresora.",
-    "original": "UF1287_Cuatro_ejercicios_practicos_02.docx",
-    "module": "MF0964_3",
-    "unit": "UF1287",
-    "kind": "ejercicios",
-    "format": "DOCX",
-    "url": "materiales/UF1287/UF1287_Cuatro_ejercicios_practicos_02.docx",
-    "preview": false
+    "preview": true,
+    "wordUrl": "materiales/UF1287/UF1287_Cuatro_ejercicios_practicos_02.docx",
+    "wordOriginal": "UF1287_Cuatro_ejercicios_practicos_02.docx"
   },
   {
     "id": "uf1287-practica-de-prueba",

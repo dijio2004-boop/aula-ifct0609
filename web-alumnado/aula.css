@@ -326,3 +326,5 @@ textarea.learning-input { display: block; width: 100%; resize: vertical; }
 .quiz-option input { margin-top: .35em; accent-color: var(--primary); }
 .quiz-review { margin-top: 15px; }
 #quiz-result { color: var(--accent); font-weight: 750; }
+
+.resource-formats { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }

@@ -1,5 +1,5 @@
 import { modules, scopes, organization, types } from './course.mjs';
-import { resources } from './materials.mjs?v=uf1287-ejercicios-word';
+import { resources } from './materials.mjs?v=uf1287-formatos';
 import { renderLearning } from './aprendizaje.mjs?v=d2ac29e';
 
 const icons = {
@@ -267,13 +267,14 @@ const scopedResources = resources.map(resource => {
   const searchable = normalized([
     resource.title, resource.description, resource.original, resource.format, scope.id, scope.title,
     unit?.id, unit?.title, types[resource.kind].plural,
+    resource.wordUrl ? 'Word DOCX editable ' + resource.wordOriginal : '',
   ].filter(Boolean).join(' '));
   return { ...resource, searchable };
 });
 
 function resourceCard(resource) {
   const type = types[resource.kind];
-  const format = escapeHtml(resource.format);
+  const format = resource.wordUrl ? 'PDF · DOCX' : escapeHtml(resource.format);
   const destination = ' href="' + escapeHtml(resource.url) + '"';
   const open = resource.preview
     ? ' data-preview="' + resource.id + '"'
@@ -281,11 +282,15 @@ function resourceCard(resource) {
   const scope = escapeHtml(resource.unit || (resource.module === organization.id ? organization.title : resource.module));
   const title = escapeHtml(resource.title);
   const action = resource.preview ? 'Ver' : (resource.format === 'ZIP' ? 'Abrir archivos' : 'Abrir');
+  const links = resource.wordUrl
+    ? '<div class="resource-formats"><a class="action"' + destination + open +
+      ' aria-label="Ver PDF: ' + title + '">PDF</a><a class="action" href="' + escapeHtml(resource.wordUrl) +
+      '" download aria-label="Descargar Word: ' + title + '">Word editable</a></div>'
+    : '<a class="action"' + destination + open + ' aria-label="' + action + ': ' + title + '">' + action + '</a>';
   return '<article class="resource"><div class="resource-head"><span class="kind ' + resource.kind + '">' + icon(type.icon) + type.label +
     '</span><span class="format">' + format + '</span></div><h2><a' + destination + open + '>' + title + '</a></h2>' +
     (resource.description ? '<p>' + escapeHtml(resource.description) + '</p>' : '') +
-    '<div class="resource-foot"><span class="scope">' + scope + '</span><a class="action"' + destination + open +
-    ' aria-label="' + action + ': ' + title + '">' + action + '</a></div></article>';
+    '<div class="resource-foot"><span class="scope">' + scope + '</span>' + links + '</div></article>';
 }
 
 function renderResults() {
