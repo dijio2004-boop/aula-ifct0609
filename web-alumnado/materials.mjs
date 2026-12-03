@@ -1391,6 +1391,8 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1287/UF1287_Practica_de_prueba.pdf",
-    "preview": true
+    "preview": true,
+    "wordUrl": "materiales/UF1287/UF1287_Practica_de_prueba.docx",
+    "wordOriginal": "UF1287_Practica_de_prueba.docx"
   }
 ];
