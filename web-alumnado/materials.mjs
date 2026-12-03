@@ -1162,6 +1162,26 @@ export const resources = [
     "url": "https://www.youtube.com/watch?v=ZK_7W7eceIQ"
   },
   {
+    "id": "uf1287-video-4bffp1q84_0",
+    "title": "Vídeo complementario de la UF1287 · 1",
+    "description": "Enlace de YouTube facilitado para la unidad.",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "videos",
+    "format": "YouTube",
+    "url": "https://www.youtube.com/watch?v=4BfFP1q84_0"
+  },
+  {
+    "id": "uf1287-video-lrk-yst4zng",
+    "title": "Vídeo complementario de la UF1287 · 2",
+    "description": "Enlace de YouTube facilitado para la unidad.",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "videos",
+    "format": "YouTube",
+    "url": "https://www.youtube.com/watch?v=lRk-ysT4zNg"
+  },
+  {
     "id": "uf1287-anexo-20-ejercicios",
     "title": "Anexo de 20 ejercicios de la UF1287",
     "description": "Preguntas de repaso sobre sistemas, controladores y comunicaciones.",
