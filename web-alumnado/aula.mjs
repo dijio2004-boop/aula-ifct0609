@@ -1,5 +1,5 @@
 import { modules, scopes, organization, types } from './course.mjs';
-import { resources } from './materials.mjs?v=uf1287-video-bn8nmj5eigc';
+import { resources } from './materials.mjs?v=uf1287-titulos-videos';
 import { renderLearning } from './aprendizaje.mjs?v=d2ac29e';
 
 const icons = {

@@ -1133,7 +1133,7 @@ export const resources = [
   },
   {
     "id": "https-www-youtube-com-watch-v-bxwqsvu3fa8",
-    "title": "Recurso complementario de la UF1287",
+    "title": "Seis primeros pasos después de instalar Linux",
     "description": "Enlace de YouTube facilitado para la unidad.",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1143,7 +1143,7 @@ export const resources = [
   },
   {
     "id": "https-www-youtube-com-watch-v-2vd1mlhifzu",
-    "title": "Vídeo de clase del 27 de noviembre · 1",
+    "title": "Componentes de un PC y su función",
     "description": "Vídeo visto en clase el 27 de noviembre de 2026.",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1153,7 +1153,7 @@ export const resources = [
   },
   {
     "id": "https-www-youtube-com-watch-v-zk-7w7eceiq",
-    "title": "Vídeo de clase del 27 de noviembre · 2",
+    "title": "Cómo probar controladores de Windows con Driver Verifier",
     "description": "Vídeo visto en clase el 27 de noviembre de 2026.",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1163,7 +1163,7 @@ export const resources = [
   },
   {
     "id": "uf1287-video-4bffp1q84_0",
-    "title": "Vídeo complementario de la UF1287 · 1",
+    "title": "SSD frente a HDD: comparación de unidades de almacenamiento",
     "description": "Enlace de YouTube facilitado para la unidad.",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1173,7 +1173,7 @@ export const resources = [
   },
   {
     "id": "uf1287-video-lrk-yst4zng",
-    "title": "Vídeo complementario de la UF1287 · 2",
+    "title": "Conservación de datos en un SSD desconectado",
     "description": "Enlace de YouTube facilitado para la unidad.",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1183,7 +1183,7 @@ export const resources = [
   },
   {
     "id": "uf1287-video-bn8nmj5eigc",
-    "title": "Vídeo complementario de la UF1287 · 3",
+    "title": "Agentes de inteligencia artificial: qué son y cómo funcionan",
     "description": "Enlace de YouTube facilitado para la unidad.",
     "module": "MF0964_3",
     "unit": "UF1287",
