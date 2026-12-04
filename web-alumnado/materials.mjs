@@ -317,8 +317,8 @@ export const resources = [
   },
   {
     "id": "manual-programacion-sistemas-uf1286",
-    "title": "Manual de programación de sistemas en C",
-    "description": "Material principal de la unidad UF1286.",
+    "title": "Manual de programación para la administración de sistemas · edición de octubre",
+    "description": "Python como lenguaje principal y una introducción a C y a la memoria.",
     "original": "Manual_programacion_sistemas_UF1286.pdf",
     "module": "MF0964_3",
     "unit": "UF1286",
@@ -331,8 +331,8 @@ export const resources = [
   },
   {
     "id": "manual-programacion-sistemas-uf1286-c-docx",
-    "title": "Manual de programación de sistemas en C · Word",
-    "description": "Documento editable.",
+    "title": "Manual de programación en C · edición revisada de noviembre",
+    "description": "Ejemplos principales en C11, con una comparación final con Python.",
     "original": "Manual_programacion_sistemas_UF1286_C.docx",
     "module": "MF0964_3",
     "unit": "UF1286",

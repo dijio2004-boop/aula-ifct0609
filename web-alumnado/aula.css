@@ -328,3 +328,8 @@ textarea.learning-input { display: block; width: 100%; resize: vertical; }
 #quiz-result { color: var(--accent); font-weight: 750; }
 
 .resource-formats { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+
+.hero-actions, .material-types { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.material-types { margin-bottom: 1rem; }
+.material-types button { min-height: 44px; padding: .5rem .85rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.material-types button:hover, .material-types button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }

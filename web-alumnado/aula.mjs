@@ -1,5 +1,5 @@
 import { modules, scopes, organization, types } from './course.mjs';
-import { resources } from './materials.mjs?v=uf1287-titulos-videos';
+import { resources } from './materials.mjs?v=navegacion-materiales';
 import { renderLearning } from './aprendizaje.mjs?v=d2ac29e';
 
 const icons = {
@@ -39,6 +39,7 @@ const labels = {
   autoevaluacion: 'Autoevaluación',
 };
 const pageSize = 18;
+const currentUnit = { module: 'MF0964_3', unit: 'UF1287' };
 
 let route = readRoute();
 let visibleLimit = pageSize;
@@ -181,7 +182,9 @@ function renderHome() {
     '<div class="hero-copy"><p class="eyebrow">Certificado profesional · IFCT0609</p>' +
     '<h1 id="course-title">Programación de Sistemas Informáticos</h1>' +
     '<p>Consulta materiales y prácticas por módulo y unidad formativa.</p>' +
-    '<a class="button primary" href="#alumnado">' + icon('search') + 'Buscar materiales</a></div>' +
+    '<div class="hero-actions"><a class="button primary" href="' + scopeLink(currentUnit.module, currentUnit.unit) +
+    '">Unidad en curso · ' + currentUnit.unit + '</a><a class="button secondary" href="#alumnado">' +
+    icon('search') + 'Buscar materiales</a></div></div>' +
     '<div class="hero-art" aria-hidden="true"><div class="trace"></div><div class="trace"></div><div class="trace"></div>' +
     '<div class="terminal-card"><div class="window-line"><i></i><i></i><i></i></div><div class="command">' + icon('terminal') + '</div></div></div></section>' +
     '<section class="home-section" aria-labelledby="module-title"><div class="section-head"><h2 id="module-title">Módulos formativos</h2><span class="section-detail">510 h de formación</span></div>' +
@@ -219,18 +222,32 @@ function renderCatalog() {
   const modulePractice = !unit && scope?.practice ? '<details class="learning-card module-practice">' +
     '<summary>Caso práctico del módulo</summary><p>' + escapeHtml(scope.practice) + '</p></details>' : '';
 
+  const counts = {};
+  for (const resource of scopedResources) {
+    if ((!route.module || resource.module === route.module) && (!route.unit || resource.unit === route.unit)) {
+      counts[resource.kind] = (counts[resource.kind] || 0) + 1;
+    }
+  }
+  const shortcuts = Object.entries(types).filter(([id]) => counts[id]).map(([id, type]) =>
+    '<button type="button" data-kind="' + id + '" aria-pressed="false">' +
+    escapeHtml(type.plural) + ' (' + counts[id] + ')</button>'
+  ).join('');
+  const typeLinks = shortcuts ? '<nav class="material-types" aria-label="Tipos de material">' +
+    '<button type="button" data-kind="" aria-pressed="false">Todos</button>' + shortcuts + '</nav>' : '';
+
   view.innerHTML = '<header class="catalog-header">' + (pretitle ? '<p class="eyebrow">' + escapeHtml(pretitle) + '</p>' : '') +
     '<h1>' + escapeHtml(heading) + '</h1>' + (description ? '<p>' + escapeHtml(description) + '</p>' : '') + '</header>' +
-    unitLinks + learningLinks + modulePractice + (unit ? reviewTestsSection(unit.id) : '') +
+    unitLinks + learningLinks + modulePractice + typeLinks +
     '<section class="filters" aria-label="Buscar y filtrar materiales">' +
     '<div class="field"><label for="search">Buscar</label><div class="input-wrap search-wrap">' + icon('search') +
     '<input type="search" id="search" placeholder="Título, tema o código" autocomplete="off" maxlength="150"></div></div>' +
     filterField('module-filter', 'Módulo', option('', 'Todos los módulos') + scopes.map(item => option(item.id, item.id === organization.id ? item.title : item.id)).join('')) +
     filterField('unit-filter', 'Unidad formativa', option('', units.length ? 'Todas las unidades' : 'Sin unidades en este filtro') + units.map(item => option(item.id, item.id + ' · ' + item.short)).join('')) +
     filterField('kind-filter', 'Tipo de recurso', option('', 'Todos los tipos') + Object.entries(types).map(([id, type]) => option(id, type.plural)).join('')) +
-    '</section><div class="results-tools"><p class="result-count" id="result-count" role="status" aria-atomic="true"></p><button class="clear" id="clear" type="button">Quitar filtros</button></div>' +
+    '</section><div class="results-tools"><p class="result-count" id="result-count" role="status" aria-atomic="true"></p><button class="clear" id="clear" type="button">Limpiar búsqueda y tipo</button></div>' +
     '<section class="results" id="results" aria-label="Resultados"></section>' +
-    '<button class="button secondary more-results" id="more" type="button" hidden>Mostrar más materiales</button>';
+    '<button class="button secondary more-results" id="more" type="button" hidden>Mostrar más materiales</button>' +
+    (unit ? '<div id="unit-review-tests">' + reviewTestsSection(unit.id) + '</div>' : '');
 
   const search = document.querySelector('#search');
   const moduleFilter = document.querySelector('#module-filter');
@@ -306,7 +323,12 @@ function renderResults() {
   const count = matches.length === 1 ? '1 material' : matches.length + ' materiales';
   const displayed = Math.min(matches.length, visibleLimit);
   document.querySelector('#result-count').textContent = displayed < matches.length ? displayed + ' de ' + count : count;
-  document.querySelector('#clear').hidden = !(route.module || route.unit || route.kind || route.search);
+  document.querySelector('#clear').hidden = !(route.kind || route.search);
+  view.querySelectorAll('[data-kind]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.kind === route.kind));
+  });
+  const review = document.querySelector('#unit-review-tests');
+  if (review) review.hidden = Boolean(route.search || route.kind);
   document.querySelector('#more').hidden = displayed >= matches.length;
 
   if (matches.length) {
@@ -339,7 +361,8 @@ function updateFilters(values, focusId) {
 }
 
 function clearFilters() {
-  updateFilters({ module: '', unit: '', kind: '', search: '' }, 'search');
+  updateFilters({ kind: '', search: '' });
+  document.querySelector('#search').focus();
 }
 
 function render() {
@@ -406,8 +429,13 @@ document.querySelector('.skip').addEventListener('click', event => {
 });
 
 view.addEventListener('click', event => {
+  const typeButton = event.target.closest('[data-kind]');
+  if (typeButton) {
+    updateFilters({ kind: typeButton.dataset.kind });
+    return;
+  }
   if (event.target.closest('[data-reset]')) {
-    updateFilters({ search: '', kind: '' }, 'search');
+    clearFilters();
     return;
   }
   const link = event.target.closest('[data-preview]');
