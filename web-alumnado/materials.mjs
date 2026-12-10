@@ -9,9 +9,7 @@ export const resources = [
     "kind": "organizacion",
     "format": "PDF",
     "url": "materiales/inicio-curso/ifct0609-ficha.pdf",
-    "preview": true,
-    "wordUrl": "materiales/inicio-curso/ifct0609-ficha.docx",
-    "wordOriginal": "IFCT0609_ficha.docx"
+    "preview": true
   },
   {
     "id": "ifct0609-mapa-didactico-del-curso",
@@ -35,9 +33,19 @@ export const resources = [
     "kind": "organizacion",
     "format": "PDF",
     "url": "materiales/inicio-curso/ifct0609-guia-estructura-y-componentes.pdf",
-    "preview": true,
-    "wordUrl": "materiales/inicio-curso/ifct0609-guia-estructura-y-componentes.docx",
-    "wordOriginal": "IFCT0609_Guia_estructura_y_componentes.docx"
+    "preview": true
+  },
+  {
+    "id": "ifct0609-guia-estructura-y-componentes-docx",
+    "title": "Guía de estructura y componentes del curso · Word",
+    "description": "Documento editable.",
+    "original": "IFCT0609_Guia_estructura_y_componentes.docx",
+    "module": "inicio-curso",
+    "unit": "",
+    "kind": "organizacion",
+    "format": "DOCX",
+    "url": "materiales/inicio-curso/ifct0609-guia-estructura-y-componentes.docx",
+    "preview": false
   },
   {
     "id": "ifct0609-modulos-y-unidades-formativas",
@@ -61,9 +69,19 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/inicio-curso/ifct0609-actividades-primer-dia.pdf",
-    "preview": true,
-    "wordUrl": "materiales/inicio-curso/ifct0609-actividades-primer-dia.docx",
-    "wordOriginal": "IFCT0609_Actividades_primer_dia.docx"
+    "preview": true
+  },
+  {
+    "id": "ifct0609-actividades-primer-dia-docx",
+    "title": "Actividades del primer día · Word",
+    "description": "Documento editable.",
+    "original": "IFCT0609_Actividades_primer_dia.docx",
+    "module": "inicio-curso",
+    "unit": "",
+    "kind": "ejercicios",
+    "format": "DOCX",
+    "url": "materiales/inicio-curso/ifct0609-actividades-primer-dia.docx",
+    "preview": false
   },
   {
     "id": "ifct0609-infografia-1",
@@ -123,9 +141,19 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/MF0490_3/mf0490-3-manual-desarrollado.pdf",
-    "preview": true,
-    "wordUrl": "materiales/MF0490_3/mf0490-3-manual-desarrollado.docx",
-    "wordOriginal": "MF0490_3_Manual_desarrollado.docx"
+    "preview": true
+  },
+  {
+    "id": "mf0490-3-manual-desarrollado-docx",
+    "title": "Manual de gestión de servicios en el sistema informático · Word",
+    "description": "Documento editable.",
+    "original": "MF0490_3_Manual_desarrollado.docx",
+    "module": "MF0490_3",
+    "unit": "",
+    "kind": "manuales",
+    "format": "DOCX",
+    "url": "materiales/MF0490_3/mf0490-3-manual-desarrollado.docx",
+    "preview": false
   },
   {
     "id": "mf0490-3-infografias-del-modulo",
@@ -161,9 +189,7 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/MF0490_3/mf0490-3-practica-inventario-aula-alumnado.pdf",
-    "preview": true,
-    "wordUrl": "materiales/MF0490_3/mf0490-3-practica-inventario-aula-alumnado.docx",
-    "wordOriginal": "MF0490_3_Practica_Inventario_aula_alumnado.docx"
+    "preview": true
   },
   {
     "id": "mf0490-3-practica-recursos-sistema-alumnado",
@@ -175,9 +201,7 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/MF0490_3/mf0490-3-practica-recursos-sistema-alumnado.pdf",
-    "preview": true,
-    "wordUrl": "materiales/MF0490_3/mf0490-3-practica-recursos-sistema-alumnado.docx",
-    "wordOriginal": "MF0490_3_Practica_Recursos_sistema_alumnado.docx"
+    "preview": true
   },
   {
     "id": "mf0490-3-practica-servicio-archivos-alumnado",
@@ -189,9 +213,7 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/MF0490_3/mf0490-3-practica-servicio-archivos-alumnado.pdf",
-    "preview": true,
-    "wordUrl": "materiales/MF0490_3/mf0490-3-practica-servicio-archivos-alumnado.docx",
-    "wordOriginal": "MF0490_3_Practica_Servicio_archivos_alumnado.docx"
+    "preview": true
   },
   {
     "id": "explicacion-array-equipos-c-uf1286",
@@ -203,9 +225,7 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/explicacion-array-equipos-c-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/explicacion-array-equipos-c-uf1286.docx",
-    "wordOriginal": "Explicacion_array_equipos_C_UF1286.docx"
+    "preview": true
   },
   {
     "id": "arrays-cadenas-estructuras-c-alumnado-explicaciones-uf1286",
@@ -217,9 +237,7 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/arrays-cadenas-estructuras-c-alumnado-explicaciones-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/arrays-cadenas-estructuras-c-alumnado-explicaciones-uf1286.docx",
-    "wordOriginal": "Arrays_cadenas_estructuras_C_alumnado_explicaciones_UF1286.docx"
+    "preview": true
   },
   {
     "id": "guia-contador-archivos-c-linea-a-linea-uf1286",
@@ -231,9 +249,7 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/guia-contador-archivos-c-linea-a-linea-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/guia-contador-archivos-c-linea-a-linea-uf1286.docx",
-    "wordOriginal": "Guia_contador_archivos_C_linea_a_linea_UF1286.docx"
+    "preview": true
   },
   {
     "id": "guia-funciones-c-main-parametros-uf1286",
@@ -245,9 +261,7 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/guia-funciones-c-main-parametros-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/guia-funciones-c-main-parametros-uf1286.docx",
-    "wordOriginal": "Guia_funciones_C_main_parametros_UF1286.docx"
+    "preview": true
   },
   {
     "id": "guia-practicas-uf1286-alumnado",
@@ -269,9 +283,19 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/guia-refuerzo-ifct0609.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/guia-refuerzo-ifct0609.docx",
-    "wordOriginal": "Guia_refuerzo_IFCT0609.docx"
+    "preview": true
+  },
+  {
+    "id": "guia-refuerzo-ifct0609-docx",
+    "title": "Guía de refuerzo para el alumnado · Word",
+    "description": "Documento editable.",
+    "original": "Guia_refuerzo_IFCT0609.docx",
+    "module": "MF0964_3",
+    "unit": "UF1286",
+    "kind": "manuales",
+    "format": "DOCX",
+    "url": "materiales/UF1286/guia-refuerzo-ifct0609.docx",
+    "preview": false
   },
   {
     "id": "guia-practica-virtualizacion-sistemas-operativos",
@@ -283,9 +307,19 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/guia-practica-virtualizacion-sistemas-operativos.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/guia-practica-virtualizacion-sistemas-operativos.docx",
-    "wordOriginal": "Guia_Practica_Virtualizacion_Sistemas_Operativos.docx"
+    "preview": true
+  },
+  {
+    "id": "guia-practica-virtualizacion-sistemas-operativos-docx",
+    "title": "Guía práctica de virtualización de sistemas operativos · Word",
+    "description": "Documento editable.",
+    "original": "Guia_Practica_Virtualizacion_Sistemas_Operativos.docx",
+    "module": "MF0964_3",
+    "unit": "UF1286",
+    "kind": "manuales",
+    "format": "DOCX",
+    "url": "materiales/UF1286/guia-practica-virtualizacion-sistemas-operativos.docx",
+    "preview": false
   },
   {
     "id": "guia-herramientas-c-python-vscode-ifct0609",
@@ -297,9 +331,7 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/guia-herramientas-c-python-vscode-ifct0609.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/guia-herramientas-c-python-vscode-ifct0609.docx",
-    "wordOriginal": "Guia_herramientas_C_Python_VSCode_IFCT0609.docx"
+    "preview": true
   },
   {
     "id": "manual-complementario-uf1286",
@@ -311,34 +343,54 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/manual-complementario-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/manual-complementario-uf1286.docx",
-    "wordOriginal": "Manual_complementario_UF1286.docx"
+    "preview": true
+  },
+  {
+    "id": "manual-complementario-uf1286-docx",
+    "title": "Manual complementario de la UF1286 · Word",
+    "description": "Documento editable.",
+    "original": "Manual_complementario_UF1286.docx",
+    "module": "MF0964_3",
+    "unit": "UF1286",
+    "kind": "manuales",
+    "format": "DOCX",
+    "url": "materiales/UF1286/manual-complementario-uf1286.docx",
+    "preview": false
   },
   {
     "id": "manual-programacion-sistemas-uf1286",
-    "title": "Manual de programación para la administración de sistemas · edición de octubre",
-    "description": "Python como lenguaje principal y una introducción a C y a la memoria.",
+    "title": "Manual de programación de sistemas en C",
+    "description": "Material principal de la unidad UF1286.",
     "original": "Manual_programacion_sistemas_UF1286.pdf",
     "module": "MF0964_3",
     "unit": "UF1286",
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/manual-programacion-sistemas-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/manual-programacion-sistemas-uf1286.docx",
-    "wordOriginal": "Manual_programacion_sistemas_UF1286.docx"
+    "preview": true
   },
   {
     "id": "manual-programacion-sistemas-uf1286-c-docx",
-    "title": "Manual de programación en C · edición revisada de noviembre",
-    "description": "Ejemplos principales en C11, con una comparación final con Python.",
+    "title": "Manual de programación de sistemas en C · Word",
+    "description": "Documento editable.",
     "original": "Manual_programacion_sistemas_UF1286_C.docx",
     "module": "MF0964_3",
     "unit": "UF1286",
     "kind": "manuales",
     "format": "DOCX",
     "url": "materiales/UF1286/manual-programacion-sistemas-uf1286-c.docx",
+    "preview": false
+  },
+  {
+    "id": "manual-programacion-sistemas-uf1286-docx",
+    "title": "Manual de programación de sistemas · edición original en Word",
+    "description": "Documento editable.",
+    "original": "Manual_programacion_sistemas_UF1286.docx",
+    "module": "MF0964_3",
+    "unit": "UF1286",
+    "kind": "manuales",
+    "format": "DOCX",
+    "url": "materiales/UF1286/manual-programacion-sistemas-uf1286.docx",
     "preview": false
   },
   {
@@ -363,9 +415,19 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1286/repaso-sintaxis-funciones-c-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/repaso-sintaxis-funciones-c-uf1286.docx",
-    "wordOriginal": "Repaso_sintaxis_funciones_C_UF1286.docx"
+    "preview": true
+  },
+  {
+    "id": "repaso-sintaxis-funciones-c-uf1286-docx",
+    "title": "Repaso de sintaxis y funciones de C · Word",
+    "description": "Documento editable.",
+    "original": "Repaso_sintaxis_funciones_C_UF1286.docx",
+    "module": "MF0964_3",
+    "unit": "UF1286",
+    "kind": "manuales",
+    "format": "DOCX",
+    "url": "materiales/UF1286/repaso-sintaxis-funciones-c-uf1286.docx",
+    "preview": false
   },
   {
     "id": "algoritmos-variables-y-operaciones",
@@ -841,9 +903,7 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1286/arrays-15-ejercicios-alumnado-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/arrays-15-ejercicios-alumnado-uf1286.docx",
-    "wordOriginal": "Arrays_15_ejercicios_alumnado_UF1286.docx"
+    "preview": true
   },
   {
     "id": "para-ejercicios-alumnado",
@@ -855,9 +915,7 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1286/para-ejercicios-alumnado.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/para-ejercicios-alumnado.docx",
-    "wordOriginal": "PARA_Ejercicios_alumnado.docx"
+    "preview": true
   },
   {
     "id": "ifct0609-condicionales-y-bucles-alumnado",
@@ -869,9 +927,19 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1286/ifct0609-condicionales-y-bucles-alumnado.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/ifct0609-condicionales-y-bucles-alumnado.docx",
-    "wordOriginal": "IFCT0609_Condicionales_y_bucles_alumnado.docx"
+    "preview": true
+  },
+  {
+    "id": "ifct0609-condicionales-y-bucles-alumnado-docx",
+    "title": "Condicionales y bucles · actividades · Word",
+    "description": "Documento editable.",
+    "original": "IFCT0609_Condicionales_y_bucles_alumnado.docx",
+    "module": "MF0964_3",
+    "unit": "UF1286",
+    "kind": "ejercicios",
+    "format": "DOCX",
+    "url": "materiales/UF1286/ifct0609-condicionales-y-bucles-alumnado.docx",
+    "preview": false
   },
   {
     "id": "contador-archivos-c-pseudocodigo-uf1286",
@@ -883,9 +951,7 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1286/contador-archivos-c-pseudocodigo-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/contador-archivos-c-pseudocodigo-uf1286.docx",
-    "wordOriginal": "Contador_archivos_C_pseudocodigo_UF1286.docx"
+    "preview": true
   },
   {
     "id": "ejemplos-c-uf1286",
@@ -945,9 +1011,7 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1286/ejercicios-pseudocodigo-a-c-alumnado-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/ejercicios-pseudocodigo-a-c-alumnado-uf1286.docx",
-    "wordOriginal": "Ejercicios_pseudocodigo_a_C_alumnado_UF1286.docx"
+    "preview": true
   },
   {
     "id": "inventario-equipos-componentes-c-uf1286",
@@ -959,9 +1023,7 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1286/inventario-equipos-componentes-c-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/inventario-equipos-componentes-c-uf1286.docx",
-    "wordOriginal": "Inventario_equipos_componentes_C_UF1286.docx"
+    "preview": true
   },
   {
     "id": "ifct0609-operadores-pseudocodigo-alumnado",
@@ -973,9 +1035,19 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1286/ifct0609-operadores-pseudocodigo-alumnado.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/ifct0609-operadores-pseudocodigo-alumnado.docx",
-    "wordOriginal": "IFCT0609_Operadores_pseudocodigo_alumnado.docx"
+    "preview": true
+  },
+  {
+    "id": "ifct0609-operadores-pseudocodigo-alumnado-docx",
+    "title": "Operadores en pseudocódigo · actividades · Word",
+    "description": "Documento editable.",
+    "original": "IFCT0609_Operadores_pseudocodigo_alumnado.docx",
+    "module": "MF0964_3",
+    "unit": "UF1286",
+    "kind": "ejercicios",
+    "format": "DOCX",
+    "url": "materiales/UF1286/ifct0609-operadores-pseudocodigo-alumnado.docx",
+    "preview": false
   },
   {
     "id": "practicas-tipos-datos-c-python-ifct0609",
@@ -987,9 +1059,7 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1286/practicas-tipos-datos-c-python-ifct0609.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/practicas-tipos-datos-c-python-ifct0609.docx",
-    "wordOriginal": "Practicas_tipos_datos_C_Python_IFCT0609.docx"
+    "preview": true
   },
   {
     "id": "punteros-c-ejercicios-alumnado-uf1286",
@@ -1001,9 +1071,19 @@ export const resources = [
     "kind": "ejercicios",
     "format": "PDF",
     "url": "materiales/UF1286/punteros-c-ejercicios-alumnado-uf1286.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1286/punteros-c-ejercicios-alumnado-uf1286.docx",
-    "wordOriginal": "Punteros_C_ejercicios_alumnado_UF1286.docx"
+    "preview": true
+  },
+  {
+    "id": "punteros-c-ejercicios-alumnado-uf1286-docx",
+    "title": "Punteros en C · ejercicios · Word",
+    "description": "Documento editable.",
+    "original": "Punteros_C_ejercicios_alumnado_UF1286.docx",
+    "module": "MF0964_3",
+    "unit": "UF1286",
+    "kind": "ejercicios",
+    "format": "DOCX",
+    "url": "materiales/UF1286/punteros-c-ejercicios-alumnado-uf1286.docx",
+    "preview": false
   },
   {
     "id": "test-repaso-uf1286-alumnado-30-preguntas",
@@ -1039,9 +1119,7 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1287/uf1287-glosario-de-terminos.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1287/uf1287-glosario-de-terminos.docx",
-    "wordOriginal": "UF1287_Glosario_de_terminos.docx"
+    "preview": true
   },
   {
     "id": "uf1287-manual-del-alumnado",
@@ -1053,9 +1131,7 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1287/uf1287-manual-del-alumnado.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1287/uf1287-manual-del-alumnado.docx",
-    "wordOriginal": "UF1287_Manual_del_alumnado.docx"
+    "preview": true
   },
   {
     "id": "uf1287-windows-manual-pdf",
@@ -1067,9 +1143,7 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1287/uf1287-windows-manual.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1287/uf1287-windows-manual.docx",
-    "wordOriginal": "UF1287_Windows_Manual.docx"
+    "preview": true
   },
   {
     "id": "uf1287-manual-teorico-complementario",
@@ -1081,9 +1155,7 @@ export const resources = [
     "kind": "manuales",
     "format": "PDF",
     "url": "materiales/UF1287/uf1287-manual-teorico-complementario.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1287/uf1287-manual-teorico-complementario.docx",
-    "wordOriginal": "UF1287_Manual_teorico_complementario.docx"
+    "preview": true
   },
   {
     "id": "conexiones-y-controladores-de-dispositivos",
@@ -1133,7 +1205,7 @@ export const resources = [
   },
   {
     "id": "https-www-youtube-com-watch-v-bxwqsvu3fa8",
-    "title": "Seis primeros pasos después de instalar Linux",
+    "title": "Recurso complementario de la UF1287",
     "description": "Enlace de YouTube facilitado para la unidad.",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1143,7 +1215,7 @@ export const resources = [
   },
   {
     "id": "https-www-youtube-com-watch-v-2vd1mlhifzu",
-    "title": "Componentes de un PC y su función",
+    "title": "Vídeo de clase del 27 de noviembre · 1",
     "description": "Vídeo visto en clase el 27 de noviembre de 2026.",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1153,13 +1225,174 @@ export const resources = [
   },
   {
     "id": "https-www-youtube-com-watch-v-zk-7w7eceiq",
-    "title": "Cómo probar controladores de Windows con Driver Verifier",
+    "title": "Vídeo de clase del 27 de noviembre · 2",
     "description": "Vídeo visto en clase el 27 de noviembre de 2026.",
     "module": "MF0964_3",
     "unit": "UF1287",
     "kind": "videos",
     "format": "YouTube",
     "url": "https://www.youtube.com/watch?v=ZK_7W7eceIQ"
+  },
+  {
+    "id": "uf1287-anexo-20-ejercicios",
+    "title": "Anexo de 20 ejercicios de la UF1287",
+    "description": "Preguntas de repaso sobre sistemas, controladores y comunicaciones.",
+    "original": "UF1287_Anexo_20_ejercicios.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "ejercicios",
+    "format": "PDF",
+    "url": "materiales/UF1287/uf1287-anexo-20-ejercicios.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1287-enunciado-controlador-ssd",
+    "title": "Práctica de modificación del controlador SSD",
+    "description": "Enunciado de la práctica para el alumnado.",
+    "original": "UF1287_Enunciado_controlador_SSD.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "ejercicios",
+    "format": "PDF",
+    "url": "materiales/UF1287/uf1287-enunciado-controlador-ssd.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1287-enunciado-controlador-ssd-docx",
+    "title": "Práctica de modificación del controlador SSD · Word",
+    "description": "Documento editable.",
+    "original": "UF1287_Enunciado_controlador_SSD.docx",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "ejercicios",
+    "format": "DOCX",
+    "url": "materiales/UF1287/uf1287-enunciado-controlador-ssd.docx",
+    "preview": false
+  },
+  {
+    "id": "uf1287-windows-practica-lectura-zip",
+    "title": "Prácticas de Windows · lectura Win32 y ejemplo Echo UMDF",
+    "description": "Archivos de prueba, código de lectura y enlaces al ejemplo de Microsoft.",
+    "original": "UF1287_Windows_Practica_lectura.zip",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "ejercicios",
+    "format": "ZIP",
+    "url": "materiales/UF1287/uf1287-windows-practica-lectura.zip",
+    "preview": false
+  },
+  {
+    "id": "uf1287-ejercicios-adicionales-alumnado",
+    "title": "Cuatro ejercicios adicionales de la UF1287",
+    "description": "Diagnóstico de dispositivos, compatibilidad del controlador, lectura por bloques y resolución de incidencias.",
+    "original": "UF1287_Ejercicios_adicionales_alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "ejercicios",
+    "format": "PDF",
+    "url": "materiales/UF1287/uf1287-ejercicios-adicionales-alumnado.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1287-actividad-evaluable-1-enunciado",
+    "title": "Actividad evaluable 1 · diagnóstico de dispositivos",
+    "description": "Enunciado para Windows y Linux.",
+    "original": "UF1287_Actividad_evaluable_1_Enunciado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1287/uf1287-actividad-evaluable-1-enunciado.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1287-test-de-repaso-30-preguntas",
+    "title": "Test de repaso de la UF1287 · 30 preguntas",
+    "description": "Cuatro opciones y una respuesta correcta por pregunta. PDF del alumnado sin soluciones.",
+    "original": "UF1287_Test_de_repaso_30_preguntas.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1287",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1287/uf1287-test-de-repaso-30-preguntas.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-manual",
+    "title": "Manual de servicios de comunicaciones",
+    "description": "Concurrencia, redes, sockets y seguridad.",
+    "original": "UF1288_Manual.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Manual.pdf",
+    "preview": true,
+    "wordUrl": "materiales/UF1288/UF1288_Manual.docx"
+  },
+  {
+    "id": "uf1288-infografias",
+    "title": "Atlas de infografías",
+    "description": "19 láminas de apoyo.",
+    "original": "UF1288_Infografias.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "infografias",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Infografias.pdf",
+    "preview": true,
+    "wordUrl": "materiales/UF1288/UF1288_Infografias.docx"
+  },
+  {
+    "id": "uf1288-glosario",
+    "title": "Glosario de comunicaciones",
+    "description": "54 términos técnicos con ejemplos.",
+    "original": "UF1288_Glosario.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Glosario.pdf",
+    "preview": true,
+    "wordUrl": "materiales/UF1288/UF1288_Glosario.docx"
+  },
+  {
+    "id": "uf1288-practicas",
+    "title": "Cuaderno de prácticas",
+    "description": "20 ejercicios numerados con reto opcional.",
+    "original": "UF1288_Practicas_Alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "ejercicios",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Practicas_Alumnado.pdf",
+    "preview": true,
+    "wordUrl": "materiales/UF1288/UF1288_Practicas_Alumnado.docx"
+  },
+  {
+    "id": "uf1288-autoevaluacion",
+    "title": "Autoevaluación de la UF1288",
+    "description": "30 preguntas y hoja de respuestas.",
+    "original": "UF1288_Autoevaluacion.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Autoevaluacion.pdf",
+    "preview": true,
+    "wordUrl": "materiales/UF1288/UF1288_Autoevaluacion.docx"
+  },
+  {
+    "id": "uf1288-inventario",
+    "title": "Cliente y servidor del inventario",
+    "description": "Código de referencia en C para Ubuntu y GCC.",
+    "original": "inventario.c",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "ejercicios",
+    "format": "C",
+    "url": "materiales/UF1288/inventario.c",
+    "preview": false
   },
   {
     "id": "uf1287-video-4bffp1q84_0",
@@ -1190,84 +1423,6 @@ export const resources = [
     "kind": "videos",
     "format": "YouTube",
     "url": "https://www.youtube.com/watch?v=BN8nmj5EiGc"
-  },
-  {
-    "id": "uf1287-anexo-20-ejercicios",
-    "title": "Anexo de 20 ejercicios de la UF1287",
-    "description": "Preguntas de repaso sobre sistemas, controladores y comunicaciones.",
-    "original": "UF1287_Anexo_20_ejercicios.pdf",
-    "module": "MF0964_3",
-    "unit": "UF1287",
-    "kind": "ejercicios",
-    "format": "PDF",
-    "url": "materiales/UF1287/uf1287-anexo-20-ejercicios.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1287/uf1287-anexo-20-ejercicios.docx",
-    "wordOriginal": "UF1287_Anexo_20_ejercicios.docx"
-  },
-  {
-    "id": "uf1287-enunciado-controlador-ssd",
-    "title": "Práctica de modificación del controlador SSD",
-    "description": "Enunciado de la práctica para el alumnado.",
-    "original": "UF1287_Enunciado_controlador_SSD.pdf",
-    "module": "MF0964_3",
-    "unit": "UF1287",
-    "kind": "ejercicios",
-    "format": "PDF",
-    "url": "materiales/UF1287/uf1287-enunciado-controlador-ssd.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1287/uf1287-enunciado-controlador-ssd.docx",
-    "wordOriginal": "UF1287_Enunciado_controlador_SSD.docx"
-  },
-  {
-    "id": "uf1287-windows-practica-lectura-zip",
-    "title": "Prácticas de Windows · lectura Win32 y ejemplo Echo UMDF",
-    "description": "Archivos de prueba, código de lectura y enlaces al ejemplo de Microsoft.",
-    "original": "UF1287_Windows_Practica_lectura.zip",
-    "module": "MF0964_3",
-    "unit": "UF1287",
-    "kind": "ejercicios",
-    "format": "ZIP",
-    "url": "materiales/UF1287/uf1287-windows-practica-lectura.zip",
-    "preview": false
-  },
-  {
-    "id": "uf1287-ejercicios-adicionales-alumnado",
-    "title": "Cuatro ejercicios adicionales de la UF1287",
-    "description": "Diagnóstico de dispositivos, compatibilidad del controlador, lectura por bloques y resolución de incidencias.",
-    "original": "UF1287_Ejercicios_adicionales_alumnado.pdf",
-    "module": "MF0964_3",
-    "unit": "UF1287",
-    "kind": "ejercicios",
-    "format": "PDF",
-    "url": "materiales/UF1287/uf1287-ejercicios-adicionales-alumnado.pdf",
-    "preview": true,
-    "wordUrl": "materiales/UF1287/uf1287-ejercicios-adicionales-alumnado.docx",
-    "wordOriginal": "UF1287_Ejercicios_adicionales_alumnado.docx"
-  },
-  {
-    "id": "uf1287-actividad-evaluable-1-enunciado",
-    "title": "Actividad evaluable 1 · diagnóstico de dispositivos",
-    "description": "Enunciado para Windows y Linux.",
-    "original": "UF1287_Actividad_evaluable_1_Enunciado.pdf",
-    "module": "MF0964_3",
-    "unit": "UF1287",
-    "kind": "evaluaciones",
-    "format": "PDF",
-    "url": "materiales/UF1287/uf1287-actividad-evaluable-1-enunciado.pdf",
-    "preview": true
-  },
-  {
-    "id": "uf1287-test-de-repaso-30-preguntas",
-    "title": "Test de repaso de la UF1287 · 30 preguntas",
-    "description": "Cuatro opciones y una respuesta correcta por pregunta. PDF del alumnado sin soluciones.",
-    "original": "UF1287_Test_de_repaso_30_preguntas.pdf",
-    "module": "MF0964_3",
-    "unit": "UF1287",
-    "kind": "evaluaciones",
-    "format": "PDF",
-    "url": "materiales/UF1287/uf1287-test-de-repaso-30-preguntas.pdf",
-    "preview": true
   },
   {
     "id": "uf1287-test-a",
@@ -1344,5 +1499,101 @@ export const resources = [
     "preview": true,
     "wordUrl": "materiales/UF1287/UF1287_Practica_de_prueba.docx",
     "wordOriginal": "UF1287_Practica_de_prueba.docx"
+  },
+  {
+    "id": "uf1288-evaluables",
+    "title": "Ejercicios evaluables de la UF1288",
+    "description": "Evaluables de las horas 20, 40 y 60.",
+    "original": "UF1288_Evaluables_Alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Evaluables_Alumnado.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-osi-tcp-ip-infografia",
+    "title": "Infografía de los modelos OSI y TCP/IP",
+    "description": "Correspondencia entre capas y ejemplo de encapsulación.",
+    "original": "UF1288_Infografia_OSI_TCP-IP.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "infografias",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Infografia_OSI_TCP-IP.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-osi-tcp-ip-guia",
+    "title": "Guía paso a paso de los modelos OSI y TCP/IP",
+    "description": "Funciones de las capas y recorrido de una petición web.",
+    "original": "UF1288_Guia_paso_a_paso_OSI_TCP-IP.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Guia_paso_a_paso_OSI_TCP-IP.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-osi-tcp-ip-ejercicio",
+    "title": "Ejercicio de capas OSI y TCP/IP: consultar el horario del aula",
+    "description": "Enunciado y reto opcional sobre una comunicación web.",
+    "original": "UF1288_Ejercicio_capas_OSI_TCP-IP_Alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "ejercicios",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Ejercicio_capas_OSI_TCP-IP_Alumnado.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-test-a-alumnado",
+    "title": "Test complementario A: Procesos, hilos y comunicación entre procesos",
+    "description": "30 preguntas y hoja de respuestas.",
+    "original": "UF1288_Test_A_Alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Test_A_Alumnado.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-test-b-alumnado",
+    "title": "Test complementario B: OSI, TCP/IP y arquitectura de red",
+    "description": "30 preguntas y hoja de respuestas.",
+    "original": "UF1288_Test_B_Alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Test_B_Alumnado.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-test-c-alumnado",
+    "title": "Test complementario C: Sockets en C, depuración y rendimiento",
+    "description": "30 preguntas y hoja de respuestas.",
+    "original": "UF1288_Test_C_Alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Test_C_Alumnado.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-test-d-alumnado",
+    "title": "Test complementario D: Seguridad de las comunicaciones",
+    "description": "30 preguntas y hoja de respuestas.",
+    "original": "UF1288_Test_D_Alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Test_D_Alumnado.pdf",
+    "preview": true
   }
 ];
