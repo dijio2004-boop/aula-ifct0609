@@ -1549,6 +1549,18 @@ export const resources = [
     "preview": true
   },
   {
+    "id": "uf1288-test-repaso-general",
+    "title": "Test de repaso general de la UF1288",
+    "description": "Autoevaluación de 30 preguntas con cuatro opciones por pregunta y hoja de respuestas.",
+    "original": "TEST UF1288.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "evaluaciones",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Test_repaso_general.pdf",
+    "preview": true
+  },
+  {
     "id": "uf1288-test-a-alumnado",
     "title": "Test complementario A: Procesos, hilos y comunicación entre procesos",
     "description": "30 preguntas y hoja de respuestas.",
