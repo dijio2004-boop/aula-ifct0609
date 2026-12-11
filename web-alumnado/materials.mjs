@@ -1607,5 +1607,113 @@ export const resources = [
     "format": "PDF",
     "url": "materiales/UF1288/UF1288_Test_D_Alumnado.pdf",
     "preview": true
+  },
+  {
+    "id": "uf1288-estudio-sockets-tcp-al-detalle",
+    "title": "Vídeo · Sockets TCP al detalle",
+    "description": "Material de apoyo para el estudio de la UF1288.",
+    "original": "Sockets_TCP_al_detalle.mp4",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "MP4",
+    "url": "materiales/UF1288/Sockets_TCP_al_detalle.mp4",
+    "preview": false
+  },
+  {
+    "id": "uf1288-estudio-uf1288-glosario-podcast",
+    "title": "Audio · Glosario de la UF1288",
+    "description": "Material de apoyo para el estudio de la UF1288.",
+    "original": "UF1288_Glosario_podcast.m4a",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "M4A",
+    "url": "materiales/UF1288/UF1288_Glosario_podcast.m4a",
+    "preview": false
+  },
+  {
+    "id": "uf1288-estudio-uf1288-manual-podcast",
+    "title": "Audio · Manual de la UF1288",
+    "description": "Material de apoyo para el estudio de la UF1288.",
+    "original": "UF1288_Manual_podcast.m4a",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "M4A",
+    "url": "materiales/UF1288/UF1288_Manual_podcast.m4a",
+    "preview": false
+  },
+  {
+    "id": "uf1288-estudio-uf1288-test-a-alumnado-podcast",
+    "title": "Audio · Repaso del Test A",
+    "description": "Material de apoyo para el estudio de la UF1288.",
+    "original": "UF1288_Test_A_Alumnado_podcast.m4a",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "M4A",
+    "url": "materiales/UF1288/UF1288_Test_A_Alumnado_podcast.m4a",
+    "preview": false
+  },
+  {
+    "id": "uf1288-estudio-uf1288-test-a-manual-estudio",
+    "title": "Guía de estudio · Test A",
+    "description": "Material de apoyo para el estudio de la UF1288.",
+    "original": "UF1288_Test_A_Manual_Estudio.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Test_A_Manual_Estudio.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-estudio-uf1288-test-b-alumnado-podcast",
+    "title": "Audio · Repaso del Test B",
+    "description": "Material de apoyo para el estudio de la UF1288.",
+    "original": "UF1288_Test_B_Alumnado_podcast.m4a",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "M4A",
+    "url": "materiales/UF1288/UF1288_Test_B_Alumnado_podcast.m4a",
+    "preview": false
+  },
+  {
+    "id": "uf1288-estudio-uf1288-test-b-manual-estudio",
+    "title": "Guía de estudio · Test B",
+    "description": "Material de apoyo para el estudio de la UF1288.",
+    "original": "UF1288_Test_B_Manual_estudio.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Test_B_Manual_estudio.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-estudio-uf1288-test-c-alumnado-podcast",
+    "title": "Audio · Repaso del Test C",
+    "description": "Material de apoyo para el estudio de la UF1288.",
+    "original": "UF1288_Test_C_Alumnado_podcast.m4a",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "M4A",
+    "url": "materiales/UF1288/UF1288_Test_C_Alumnado_podcast.m4a",
+    "preview": false
+  },
+  {
+    "id": "uf1288-estudio-uf1288-test-d-alumnado-podcast",
+    "title": "Audio · Repaso del Test D",
+    "description": "Material de apoyo para el estudio de la UF1288.",
+    "original": "UF1288_Test_D_Alumnado_podcast.m4a",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "M4A",
+    "url": "materiales/UF1288/UF1288_Test_D_Alumnado_podcast.m4a",
+    "preview": false
   }
 ];
