@@ -1513,6 +1513,30 @@ export const resources = [
     "preview": true
   },
   {
+    "id": "uf1288-infografias-repaso-test-a-c-d",
+    "title": "Infografías de repaso · Test A, C y D",
+    "description": "Tres láminas sobre hilos y tuberías, sockets TCP y seguridad de las comunicaciones.",
+    "original": "UF1288_Infografias_Repaso_Test_A_C_D.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "infografias",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Infografias_Repaso_Test_A_C_D.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-guia-infografias-test-a-c-d",
+    "title": "Guía paso a paso de las infografías · Test A, C y D",
+    "description": "Explicación de las tres láminas con ejemplos, preguntas de comprobación y retos de repaso.",
+    "original": "UF1288_Guia_Paso_a_Paso_Infografias_Test_A_C_D.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Guia_Paso_a_Paso_Infografias_Test_A_C_D.pdf",
+    "preview": true
+  },
+  {
     "id": "uf1288-osi-tcp-ip-infografia",
     "title": "Infografía de los modelos OSI y TCP/IP",
     "description": "Correspondencia entre capas y ejemplo de encapsulación.",
