@@ -1633,6 +1633,16 @@ export const resources = [
     "preview": true
   },
   {
+    "id": "uf1288-video-joa061biwra",
+    "title": "Vídeo de apoyo · UF1288",
+    "description": "Recurso de YouTube para la unidad.",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "videos",
+    "format": "YouTube",
+    "url": "https://www.youtube.com/watch?v=joA061BiwRA"
+  },
+  {
     "id": "uf1288-estudio-sockets-tcp-al-detalle",
     "title": "Vídeo · Sockets TCP al detalle",
     "description": "Material de apoyo para el estudio de la UF1288.",
