@@ -1634,7 +1634,7 @@ export const resources = [
   },
   {
     "id": "uf1288-video-joa061biwra",
-    "title": "Vídeo de apoyo · UF1288",
+    "title": "Aprende Redes (en 33 MINUTOS o menos)",
     "description": "Recurso de YouTube para la unidad.",
     "module": "MF0964_3",
     "unit": "UF1288",
