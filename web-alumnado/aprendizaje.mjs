@@ -1,4 +1,4 @@
-import { lessons, exercises, quiz } from './aprendizaje-data.mjs';
+import { lessons, exercises, quiz as generalQuiz } from './aprendizaje-data.mjs';
 
 const practiceKey = 'ifct0609-practicas';
 const quizKey = 'ifct0609-autoevaluacion';
@@ -114,12 +114,41 @@ function showPractices(root, escape) {
   showProgress();
 }
 
-function showQuiz(root, escape) {
-  const state = stored(quizKey);
+const quizUnits = ['UF1286', 'UF1287', 'UF1288'];
+
+function quizNavigation(unit) {
+  return '<nav class="unit-jumps" aria-label="Elegir autoevaluación">' +
+    ['', ...quizUnits].map(code => '<a href="#autoevaluacion' +
+      (code ? '?tema=' + code : '') + '"' + (code === unit ? ' aria-current="page"' : '') + '>' +
+      (code || 'Repaso general') + '</a>').join('') + '</nav>';
+}
+
+function shuffle(items) {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function freshAttempt(bank) {
+  return shuffle(bank.map((_, index) => index)).slice(0, 30)
+    .map(index => ({ index, order: shuffle([0, 1, 2, 3]) }));
+}
+
+function validAttempt(attempt, bank) {
+  return Array.isArray(attempt) && attempt.length === 30 &&
+    attempt.every(item => Number.isInteger(item?.index) && Boolean(bank[item.index]) &&
+      Array.isArray(item.order) && [...item.order].sort().join(',') === '0,1,2,3') &&
+    new Set(attempt.map(item => item.index)).size === 30;
+}
+
+function showQuizForm(root, escape, quiz, key, attempt, onNewQuiz) {
+  const state = stored(key);
   const answers = state.answers ?? {};
   const validAnswer = index => Number.isInteger(answers[index]) && answers[index] >= 0 && answers[index] < 4;
-  root.innerHTML = heading('Autoevaluación de 30 preguntas', 'Repaso de fundamentos, servicios y componentes. Elige una opción por pregunta. Tus respuestas se guardan en este navegador.') +
-    '<form id="self-check" class="practice-list">' + quiz.map((item, index) =>
+  root.innerHTML = '<form id="self-check" class="practice-list">' + quiz.map((item, index) =>
       '<fieldset class="learning-card quiz-question"><legend>' + (index + 1) + '. ' + escape(item.question) + '</legend>' +
       item.options.map((option, optionIndex) =>
         '<label class="quiz-option"><input type="radio" name="q' + index + '" value="' + optionIndex + '"' +
@@ -128,7 +157,8 @@ function showQuiz(root, escape) {
       ).join('') + '</fieldset>'
     ).join('') +
     '<div class="learning-actions"><button type="submit" class="button primary">Corregir autoevaluación</button>' +
-    '<button type="button" class="button secondary" id="reset-quiz">Reiniciar respuestas</button></div></form>' +
+    '<button type="button" class="button secondary" id="reset-quiz">Reiniciar respuestas</button>' +
+    (onNewQuiz ? '<button type="button" class="button secondary" id="new-quiz">Generar otro test</button>' : '') + '</div></form>' +
     '<section id="quiz-review" class="quiz-review" aria-label="Resultado y comentarios">' +
     '<p id="quiz-result" class="learning-card" role="status" tabindex="-1" hidden></p>' +
     '<div id="quiz-feedback" class="practice-list"></div></section>';
@@ -148,7 +178,7 @@ function showQuiz(root, escape) {
         '. ' + (answers[index] === item.correct ? 'Correcta' : 'Por revisar') + ' · ' + escape(item.question) + '</summary>' +
         '<p><strong>Respuesta esperada.</strong> ' + escape(item.options[item.correct]) + '</p><p>' + escape(item.feedback) + '</p></details>'
       ).join('');
-      save(quizKey, { answers, graded: true });
+      save(key, { attempt, answers, graded: true });
     }
     if (focus) result.focus();
   }
@@ -156,7 +186,7 @@ function showQuiz(root, escape) {
     answers[event.target.name.slice(1)] = Number(event.target.value);
     result.hidden = true;
     feedback.replaceChildren();
-    save(quizKey, { answers, graded: false });
+    save(key, { attempt, answers, graded: false });
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -169,13 +199,62 @@ function showQuiz(root, escape) {
     result.textContent = 'Respuestas reiniciadas.';
     result.hidden = false;
     result.focus();
-    save(quizKey, {});
+    save(key, { attempt });
+  });
+  root.querySelector('#new-quiz')?.addEventListener('click', () => {
+    onNewQuiz();
+    root.querySelector('input[type="radio"]')?.focus();
   });
   if (state.graded && quiz.every((_, index) => validAnswer(index))) showResult();
+}
+
+function showQuiz(root, topic, escape) {
+  const unit = quizUnits.includes(topic) ? topic : '';
+  const description = unit
+    ? 'Elige una opción por pregunta. Puedes volver a esta página para continuar en el mismo navegador o generar otro test.'
+    : 'Repaso de fundamentos, servicios y componentes. Tus respuestas se guardan en este navegador.';
+  root.innerHTML = heading(unit ? 'Autoevaluación de 30 preguntas · ' + unit : 'Autoevaluación de 30 preguntas', description) +
+    quizNavigation(unit) +
+    '<p class="practice-note">Bit_Test y bancos de preguntas aportados por <strong>Jorge Cuenca Sánchez</strong>.</p>' +
+    '<div id="quiz-content"></div>';
+  const content = root.querySelector('#quiz-content');
+  if (!unit) {
+    showQuizForm(content, escape, generalQuiz, quizKey);
+    return;
+  }
+  const key = quizKey + '-bit-test-v1-' + unit;
+  content.innerHTML = '<p role="status">Cargando las preguntas…</p>';
+  fetch('./quiz-' + unit.toLowerCase() + '.json')
+    .then(response => {
+      if (!response.ok) throw new Error('Banco no disponible');
+      return response.json();
+    })
+    .then(bank => {
+      if (!content.isConnected) return;
+      if (!Array.isArray(bank) || bank.length < 30) throw new Error('Banco incompleto');
+      function renderAttempt(attempt) {
+        const questions = attempt.map(({ index, order }) => {
+          const question = bank[index];
+          return { ...question, options: order.map(option => question.options[option]), correct: order.indexOf(question.correct) };
+        });
+        showQuizForm(content, escape, questions, key, attempt, newQuiz);
+      }
+      function newQuiz() {
+        const attempt = freshAttempt(bank);
+        save(key, { attempt });
+        renderAttempt(attempt);
+      }
+      const { attempt } = stored(key);
+      if (validAttempt(attempt, bank)) renderAttempt(attempt);
+      else newQuiz();
+    })
+    .catch(() => {
+      if (content.isConnected) content.innerHTML = '<p class="learning-card" role="alert">No se han podido cargar las preguntas de esta unidad. <a href="#autoevaluacion">Volver a la autoevaluación general</a>.</p>';
+    });
 }
 
 export function renderLearning(root, route, escape) {
   if (route.page === 'lecciones') showLessons(root, route.topic, escape);
   else if (route.page === 'practicas') showPractices(root, escape);
-  else showQuiz(root, escape);
+  else showQuiz(root, route.topic, escape);
 }

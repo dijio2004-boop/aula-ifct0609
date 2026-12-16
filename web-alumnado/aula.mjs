@@ -199,8 +199,11 @@ function renderCatalog() {
     [{ id: '', short: 'Módulo completo' }, ...units].map(item =>
       '<a href="' + scopeLink(route.module, item.id) + '"' + (item.id === route.unit ? ' aria-current="page"' : '') + '>' +
       escapeHtml(item.id || item.short) + '</a>').join('') + '</nav>' : '';
-  const learningLinks = route.unit === 'UF1286' ? '<nav class="unit-jumps" aria-label="Repaso de la UF1286">' +
-    '<a href="#lecciones">Lecciones</a><a href="#practicas">Prácticas guiadas</a><a href="#autoevaluacion">Autoevaluación</a></nav>' : '';
+  const learningLinks = ['UF1286', 'UF1287', 'UF1288'].includes(route.unit)
+    ? '<nav class="unit-jumps" aria-label="Repaso de ' + escapeHtml(route.unit) + '">' +
+      (route.unit === 'UF1286' ? '<a href="#lecciones">Lecciones</a><a href="#practicas">Prácticas guiadas</a>' : '') +
+      '<a href="#autoevaluacion?tema=' + escapeHtml(route.unit) + '">Autoevaluación · 30 preguntas</a></nav>'
+    : '';
   const modulePractice = !unit && scope?.practice ? '<details class="learning-card module-practice">' +
     '<summary>Caso práctico del módulo</summary><p>' + escapeHtml(scope.practice) + '</p></details>' : '';
 

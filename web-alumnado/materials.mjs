@@ -1669,7 +1669,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-presentacion-manual",
     "title": "Presentación · Manual de la UF1288",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "Presentacion_UF1288_Manual.pdf",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1681,7 +1681,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-presentacion-test-b",
     "title": "Presentación de repaso · Test B",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "Presentacion_UF1288_Test_B.pdf",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1693,7 +1693,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-presentacion-test-c",
     "title": "Presentación de repaso · Test C",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "Presentacion_UF1288_Test_C.pdf",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1705,7 +1705,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-presentacion-test-d",
     "title": "Presentación de repaso · Test D",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "Presentacion_UF1288_Test_D.pdf",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1717,7 +1717,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-guia-test-c",
     "title": "Guía de estudio · Test C",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Test_C_Manual_estudio.pdf",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1729,7 +1729,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-esquema-manual",
     "title": "Esquema visual · Manual de la UF1288",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Manual_Esquema.png",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1741,7 +1741,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-esquema-osi",
     "title": "Esquema visual · Modelos OSI y TCP/IP",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "Esquema_Visual_UF1288.pdf",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1753,7 +1753,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-sockets-tcp-al-detalle",
     "title": "Vídeo · Sockets TCP al detalle",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "Sockets_TCP_al_detalle.mp4",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1765,7 +1765,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-uf1288-glosario-podcast",
     "title": "Audio · Glosario de la UF1288",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Glosario_podcast.m4a",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1777,7 +1777,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-uf1288-manual-podcast",
     "title": "Audio · Manual de la UF1288",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Manual_podcast.m4a",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1789,7 +1789,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-uf1288-test-a-alumnado-podcast",
     "title": "Audio · Repaso del Test A",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Test_A_Alumnado_podcast.m4a",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1801,7 +1801,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-uf1288-test-a-manual-estudio",
     "title": "Guía de estudio · Test A",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Test_A_Manual_Estudio.pdf",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1813,7 +1813,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-uf1288-test-b-alumnado-podcast",
     "title": "Audio · Repaso del Test B",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Test_B_Alumnado_podcast.m4a",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1825,7 +1825,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-uf1288-test-b-manual-estudio",
     "title": "Guía de estudio · Test B",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Test_B_Manual_estudio.pdf",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1837,7 +1837,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-uf1288-test-c-alumnado-podcast",
     "title": "Audio · Repaso del Test C",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Test_C_Alumnado_podcast.m4a",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1849,7 +1849,7 @@ export const resources = [
   {
     "id": "uf1288-estudio-uf1288-test-d-alumnado-podcast",
     "title": "Audio · Repaso del Test D",
-    "description": "Material de apoyo para el estudio de la UF1288.",
+    "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
     "original": "UF1288_Test_D_Alumnado_podcast.m4a",
     "module": "MF0964_3",
     "unit": "UF1288",
@@ -1861,7 +1861,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-guia-completa-drivers-uf1287-ejemplo-restaurante-pdf",
     "title": "Desarrollo de controladores con el ejemplo de un restaurante",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "Guia_Completa_Drivers_UF1287_ejemplo_restaurante.pdf",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1873,7 +1873,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-01-nucleo-sistema-operativo-m4a",
     "title": "Audio · El núcleo del sistema operativo",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_01_Nucleo_Sistema_Operativo.m4a",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1885,7 +1885,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-01-nucleo-sistema-operativo-pdf",
     "title": "El núcleo del sistema operativo",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_01_Nucleo_Sistema_Operativo.pdf",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1897,7 +1897,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-02-arquitectura-tipos-controladores-m4a",
     "title": "Audio · Funcionamiento y tipos de controladores",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_02_Arquitectura_Tipos_Controladores.m4a",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1909,7 +1909,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-02-arquitectura-tipos-controladores-pdf",
     "title": "Funcionamiento y tipos de controladores",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_02_Arquitectura_Tipos_Controladores.pdf",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1921,7 +1921,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-03-programacion-controladores-m4a",
     "title": "Audio · Técnicas de programación de controladores",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_03_Programacion_Controladores.m4a",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1933,7 +1933,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-03-programacion-controladores-pdf",
     "title": "Técnicas de programación de controladores",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_03_Programacion_Controladores.pdf",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1945,7 +1945,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-04-compilacion-depuracion-pruebas-pdf",
     "title": "Compilación, depuración y pruebas",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_04_Compilacion_Depuracion_Pruebas.pdf",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1957,7 +1957,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-04-compilacion-depuracion-pruebas-m4a",
     "title": "Audio · Compilación, depuración y pruebas",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_04_Compilacion_depuracion_pruebas.m4a",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1969,7 +1969,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-05-despliegue-documentacion-m4a",
     "title": "Audio · Despliegue y documentación de controladores",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_05_Despliegue_Documentacion.m4a",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1981,7 +1981,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-05-despliegue-documentacion-pdf",
     "title": "Despliegue y documentación de controladores",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_05_Despliegue_Documentacion.pdf",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -1993,7 +1993,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-manual-del-alumnado-m4a",
     "title": "Audio · Manual del alumnado",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_Manual_del_alumnado.m4a",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -2005,7 +2005,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-mapa-visual-manual-teorico-complementario-pdf",
     "title": "Mapa visual · Manual teórico complementario",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_mapa_visual_Manual_teorico_complementario.pdf",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -2017,7 +2017,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-mapa-visual-manual-alumnado-pdf",
     "title": "Mapa visual · Manual del alumnado",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "UF1287_mapa_visual_manual_alumnado.pdf",
     "module": "MF0964_3",
     "unit": "UF1287",
@@ -2029,7 +2029,7 @@ export const resources = [
   {
     "id": "uf1287-apoyo-uf1287-manual-teorico-complementario-m4a",
     "title": "Audio · Manual teórico complementario",
-    "description": "Material de apoyo para el estudio de la UF1287.",
+    "description": "Material de apoyo para el estudio de la UF1287. Material aportado por José Moreno López.",
     "original": "Uf1287_Manual_teorico_complementario.m4a",
     "module": "MF0964_3",
     "unit": "UF1287",
