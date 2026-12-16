@@ -149,12 +149,12 @@ function showQuizForm(root, escape, quiz, key, attempt, onNewQuiz) {
   const answers = state.answers ?? {};
   const validAnswer = index => Number.isInteger(answers[index]) && answers[index] >= 0 && answers[index] < 4;
   root.innerHTML = '<form id="self-check" class="practice-list">' + quiz.map((item, index) =>
-      '<fieldset class="learning-card quiz-question"><legend>' + (index + 1) + '. ' + escape(item.question) + '</legend>' +
+      '<div class="learning-card quiz-card"><fieldset class="quiz-question"><legend>' + (index + 1) + '. ' + escape(item.question) + '</legend>' +
       item.options.map((option, optionIndex) =>
         '<label class="quiz-option"><input type="radio" name="q' + index + '" value="' + optionIndex + '"' +
         (validAnswer(index) && answers[index] === optionIndex ? ' checked' : '') + '><span>' +
         'ABCD'[optionIndex] + '. ' + escape(option) + '</span></label>'
-      ).join('') + '</fieldset>'
+      ).join('') + '</fieldset></div>'
     ).join('') +
     '<div class="learning-actions"><button type="submit" class="button primary">Corregir autoevaluación</button>' +
     '<button type="button" class="button secondary" id="reset-quiz">Reiniciar respuestas</button>' +
