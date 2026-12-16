@@ -1,6 +1,6 @@
 import { modules, scopes, organization, types } from './course.mjs';
 import { resources } from './materials.mjs';
-import { renderLearning } from './aprendizaje.mjs';
+import { renderLearning } from './aprendizaje.mjs?v=tarjetas-226c179';
 
 const icons = {
   terminal: '<path d="m5 7 5 5-5 5m8 0h6"/>',
