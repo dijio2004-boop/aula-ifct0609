@@ -84,6 +84,30 @@ export const resources = [
     "preview": false
   },
   {
+    "id": "calendario-evaluacion-pdf",
+    "title": "Calendario de evaluación 2026–2027",
+    "description": "Fechas previstas de ejercicios evaluables, exámenes y convocatorias de los tres módulos.",
+    "original": "IFCT0609_Calendario_evaluacion.pdf",
+    "module": "inicio-curso",
+    "unit": "",
+    "kind": "infografias",
+    "format": "PDF",
+    "url": "materiales/inicio-curso/IFCT0609_Calendario_evaluacion.pdf",
+    "preview": true
+  },
+  {
+    "id": "calendario-evaluacion-png",
+    "title": "Calendario de evaluación 2026–2027",
+    "description": "Fechas previstas de ejercicios evaluables, exámenes y convocatorias de los tres módulos.",
+    "original": "IFCT0609_Calendario_evaluacion.png",
+    "module": "inicio-curso",
+    "unit": "",
+    "kind": "infografias",
+    "format": "PNG",
+    "url": "materiales/inicio-curso/IFCT0609_Calendario_evaluacion.png",
+    "preview": true
+  },
+  {
     "id": "ifct0609-infografia-1",
     "title": "Infografía 1 del primer día",
     "description": "",
