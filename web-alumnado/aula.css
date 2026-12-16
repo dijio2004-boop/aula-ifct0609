@@ -107,6 +107,17 @@ h1 { font-size: clamp(1.9rem, 3.75vw, 3.4rem); line-height: 1.06; letter-spacing
 .button.primary { background: var(--primary); border-color: transparent; color: var(--primary-text); }
 .button.primary:hover { filter: brightness(1.09); }
 .hero .button.primary { background: #ddbbfd; color: #251536; }
+:root[data-theme="light"] .hero {
+  background: linear-gradient(113deg, #f8f2fd 4%, #efe3fa 56%, #e1ccf6 100%);
+  border-color: #cbb2e1;
+  color: #291a3b;
+}
+:root[data-theme="light"] .hero::before {
+  background-image: radial-gradient(circle, #78529b70 1px, transparent 1.4px);
+}
+:root[data-theme="light"] .hero .eyebrow { color: #603b7e; }
+:root[data-theme="light"] .hero p:not(.eyebrow) { color: #49365b; }
+:root[data-theme="light"] .hero .button.primary { background: #623787; color: #fff; }
 .hero-art { position: absolute; display: grid; place-items: center; z-index: -1; width: 34%; right: 3%; height: 100%; }
 .hero-art .trace { position: absolute; width: 235px; height: 235px; border: 1px solid #c7b9ff33; border-radius: 50%; }
 .hero-art .trace:nth-child(2) { width: 187px; height: 187px; border-style: dashed; }
