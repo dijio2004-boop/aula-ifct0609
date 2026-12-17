@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="aurora">
+  <title>Laboratorio Visual UF1288 — Servicios de Comunicaciones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+
+      /* Shared semantic & focus tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .lab-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lab-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: var(--body-size);
+    }
+
+    /* Tab bar */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .tab-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+
+    .tab-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      opacity: 0.85;
+    }
+
+    .tab-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .tab-panel.is-active {
+      display: flex;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Sectioning */
+    .section-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 85%, var(--on-surface) 15%);
+      border-color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--error) 22%, transparent);
+      border-color: var(--error);
+    }
+
+    .btn-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 40%, transparent);
+    }
+
+    .btn-sage:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+      border-color: var(--tertiary);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Form Controls with visible labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .input-ctrl, .select-ctrl {
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+
+    .select-ctrl {
+      padding-right: var(--space-xl);
+    }
+
+    .input-ctrl:focus-visible, .select-ctrl:focus-visible {
+      border-color: var(--primary);
+    }
+
+    /* Status chips */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .chip-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
+    .chip-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .chip-amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border: 1px solid color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+
+    .chip-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    .chip-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+
+    /* Grid layouts */
+    .grid-2-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+    }
+
+    .grid-2-eq {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .grid-3-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .metric-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Tab 1: Process / Fork Cards */
+    .proc-arena {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .proc-card {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .proc-card.is-child {
+      border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+    }
+
+    .proc-card.is-zombie {
+      border-color: color-mix(in srgb, var(--data-3) 65%, transparent);
+    }
+
+    .proc-card.is-terminated {
+      opacity: 0.58;
+      border-style: dashed;
+    }
+
+    .proc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .var-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      border: var(--hairline);
+    }
+
+    /* Tab 1: Pipe visualizer */
+    .pipe-diagram {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .pipe-endpoint {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .pipe-channel {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      min-height: 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+      position: relative;
+    }
+
+    .pipe-bytes-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-height: 32px;
+      align-items: center;
+    }
+
+    .byte-chunk {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      animation: chunkIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes chunkIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .toggle-check {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 36px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .toggle-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Tab 1: Mutex / Race condition */
+    .thread-lanes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .thread-lane {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .step-pill {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 4px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-pill.is-running {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .step-pill.is-waiting {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: var(--data-3);
+    }
+
+    .step-pill.is-collision {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Tab 2: Encapsulation Matryoshka & Topology */
+    .topology-stage {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .encap-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .encap-layer {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .encap-layer.is-active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .encap-layer.is-hop-updated {
+      border-color: var(--data-3);
+      background: var(--amber-tint);
+    }
+
+    .encap-layer.is-blocked {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    .encap-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+    }
+
+    .encap-field {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: var(--on-surface);
+    }
+
+    /* Tab 3: inventario.c Split View */
+    .code-viewer {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) 0;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      padding: 1px var(--space-md);
+      border-left: 3px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .code-line.is-active {
+      background: var(--cyan-tint);
+      border-left-color: var(--primary);
+    }
+
+    .code-line.is-err {
+      background: var(--error-tint);
+      border-left-color: var(--error);
+    }
+
+    .code-line.is-ok {
+      background: var(--sage-tint);
+      border-left-color: var(--tertiary);
+    }
+
+    .code-ln {
+      color: var(--secondary);
+      user-select: none;
+      text-align: right;
+      padding-right: var(--space-md);
+    }
+
+    .code-txt {
+      white-space: pre;
+      overflow-x: auto;
+      color: var(--on-surface);
+    }
+
+    .terminal-box {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      min-height: 210px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .term-line {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .term-cmd { color: var(--primary); }
+    .term-ok { color: var(--tertiary); }
+    .term-err { color: var(--error); }
+    .term-info { color: var(--on-surface-variant); }
+    .term-warn { color: var(--data-3); }
+
+    /* Socket State Diagram */
+    .fsm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .fsm-column {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .fsm-node {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 4px;
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .fsm-node.is-done {
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+      color: var(--tertiary);
+      background: var(--sage-tint);
+    }
+
+    .fsm-node.is-current {
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+    }
+
+    .fsm-arrow {
+      text-align: center;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+
+    /* Tab 4: Security layers */
+    .sec-layers {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sec-layer-card {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .sec-layer-card.state-pass {
+      border-color: color-mix(in srgb, var(--tertiary) 55%, transparent);
+    }
+
+    .sec-layer-card.state-fail {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    .sec-layer-card.state-warn {
+      border-color: var(--data-3);
+      background: var(--amber-tint);
+    }
+
+    .sec-layer-card.state-skip {
+      opacity: 0.52;
+    }
+
+    .layer-num {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .sec-layer-card.state-pass .layer-num {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+    }
+
+    .sec-layer-card.state-fail .layer-num {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Footer */
+    .lab-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Container queries for modular panels */
+    .panel-container { container-type: inline-size; }
+    @container (max-width: 540px) {
+      .pipe-diagram { grid-template-columns: 1fr; }
+      .thread-lanes { grid-template-columns: 1fr; }
+      .fsm-grid { grid-template-columns: 1fr; }
+      .grid-3-metrics { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 900px) {
+      .grid-2-asym, .grid-2-eq {
+        grid-template-columns: 1fr;
+      }
+      .tab-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .tab-bar {
+        grid-template-columns: 1fr;
+      }
+      .sec-layer-card {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+      }
+      .sec-layer-card > :last-child {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="lab-header">
+      <h1 class="lab-title">Laboratorio Visual UF1288 — Servicios de Comunicaciones</h1>
+      <p class="lab-subtitle">
+        Entorno interactivo paso a paso del manual IFCT0609 / MF0964_3: procesos e IPC en Linux, encapsulado TCP/IP, ciclo de sockets de <code>inventario.c</code> y diagnóstico de seguridad por capas.
+      </p>
+
+      <nav class="tab-bar" role="tablist" aria-label="Módulos del laboratorio UF1288">
+        <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1" onclick="switchTab(1)">
+          <span class="tab-kicker">Bloque 1 · IPC y Sincronización</span>
+          <span class="tab-label"><i data-lucide="cpu" width="16" height="16" aria-hidden="true"></i> 1. Concurrencia e IPC</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" onclick="switchTab(2)">
+          <span class="tab-kicker">Bloque 2 · Capas y Tramas</span>
+          <span class="tab-label"><i data-lucide="layers" width="16" height="16" aria-hidden="true"></i> 2. Viaje y Encapsulado</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" onclick="switchTab(3)">
+          <span class="tab-kicker">Bloque 3 y Anexo · Sockets C</span>
+          <span class="tab-label"><i data-lucide="terminal" width="16" height="16" aria-hidden="true"></i> 3. Simulador inventario.c</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-4" id="tab-4" onclick="switchTab(4)">
+          <span class="tab-kicker">Bloque 4 · TLS y Exposición</span>
+          <span class="tab-label"><i data-lucide="shield-check" width="16" height="16" aria-hidden="true"></i> 4. Seguridad y Depuración</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ================================================================
+         PESTAÑA 1: CONCURRENCIA E IPC
+         ================================================================ -->
+    <section class="tab-panel is-active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+      <div class="section-intro">
+        <div>
+          <h2 class="section-heading">Procesos, tuberías anónimas y exclusión mutua</h2>
+          <p class="section-lede">
+            Observa cómo <code>fork()</code> aísla variables en cada proceso, por qué <code>pipe(fd)</code> exige cerrar extremos sin uso para emitir EOF y cómo un <code>pthread_mutex_t</code> evita pérdidas de actualización.
+          </p>
+        </div>
+        <button class="btn btn-sm" onclick="resetTab1()">
+          <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i> Reiniciar bloque 1
+        </button>
+      </div>
+
+      <!-- 1.1 Simulador fork() -->
+      <article class="panel panel-container">
+        <div class="panel-header">
+          <div>
+            <span class="data-label">Apartado 1.1 y 1.2 · Procesos y señales</span>
+            <h3 class="panel-title">Ciclo <code>fork()</code>, aislamiento de memoria, <code>exec()</code> y <code>waitpid()</code></h3>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="btn-fork" onclick="simFork()">
+              <i data-lucide="git-fork" width="14" height="14" aria-hidden="true"></i> Llamar a fork()
+            </button>
+            <button class="btn btn-sm" id="btn-child-write" onclick="simChildModify()" disabled>
+              Hijo modifica pc02 = 99
+            </button>
+            <button class="btn btn-sm" id="btn-child-exec" onclick="simChildExec()" disabled>
+              Hijo ejecuta exec("informe")
+            </button>
+            <button class="btn btn-sage btn-sm" id="btn-child-exit" onclick="simChildExit()" disabled>
+              Hijo exit(0) / SIGTERM
+            </button>
+            <button class="btn btn-sm" id="btn-waitpid" onclick="simWaitpid()" disabled>
+              Padre llama waitpid()
+            </button>
+          </div>
+        </div>
+
+        <div class="proc-arena" id="proc-arena"></div>
+
+        <div class="well" id="fork-log" aria-live="polite">
+          <span class="data-label">Traza del núcleo Linux</span>
+          <div id="fork-log-text" style="margin-top: var(--space-xs); font-family: var(--font-label); font-size: 0.85rem; color: var(--on-surface-variant);">
+            Proceso padre iniciado con PID 1042 y <code>inventario_pc02 = 8</code>. Pulsa <code>Llamar a fork()</code> para clonar el espacio de direcciones.
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-2-eq">
+        <!-- 1.3 Tubería pipe(fd) -->
+        <article class="panel panel-container">
+          <div class="panel-header">
+            <div>
+              <span class="data-label">Apartado 1.3 · Práctica 01</span>
+              <h3 class="panel-title">Tubería anónima <code>pipe(fd)</code> (flujo de bytes)</h3>
+            </div>
+            <span class="status-chip chip-cyan" id="pipe-status-chip">fd[0] y fd[1] abiertos</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group" style="flex: 1 1 180px;">
+              <label class="field-label" for="pipe-msg-input">Bytes a enviar por <code>fd[1]</code></label>
+              <input class="input-ctrl" id="pipe-msg-input" type="text" value="PC02:8\n" maxlength="36">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="pipeWrite()">Escribir en fd[1]</button>
+            <button class="btn btn-sage btn-sm" onclick="pipeRead(false)">Leer todo fd[0]</button>
+            <button class="btn btn-sm" onclick="pipeRead(true)">Leer 4 bytes (parcial)</button>
+          </div>
+
+          <div class="pipe-diagram">
+            <div class="pipe-endpoint">
+              <span class="data-label">Productor · write(fd[1])</span>
+              <strong style="font-size: 0.9rem;">Extremos de escritura</strong>
+              <label class="toggle-check">
+                <input type="checkbox" id="chk-writer-child" checked onchange="updatePipeState()">
+                <span>fd[1] abierto en Hijo</span>
+              </label>
+              <label class="toggle-check">
+                <input type="checkbox" id="chk-writer-parent" checked onchange="updatePipeState()">
+                <span>fd[1] heredado en Padre</span>
+              </label>
+            </div>
+
+            <div class="pipe-channel">
+              <span class="data-label">Búfer del núcleo · FIFO de bytes</span>
+              <div class="pipe-bytes-track" id="pipe-buffer-track">
+                <span style="color: var(--on-surface-variant); font-size: 0.8rem;">(Búfer vacío)</span>
+              </div>
+            </div>
+
+            <div class="pipe-endpoint">
+              <span class="data-label">Consumidor · read(fd[0])</span>
+              <strong style="font-size: 0.9rem;">Extremo de lectura</strong>
+              <label class="toggle-check">
+                <input type="checkbox" id="chk-reader-open" checked onchange="updatePipeState()">
+                <span>fd[0] abierto en Lector</span>
+              </label>
+              <div style="font-family: var(--font-label); font-size: 0.78rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Recibido: <span id="pipe-received-text" style="color: var(--tertiary);">""</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="well" id="pipe-diag" style="font-size: 0.85rem; color: var(--on-surface-variant);">
+            Regla crítica del manual: el lector solo recibe <code>EOF (0 bytes)</code> cuando el búfer está vacío <strong>y se han cerrado todas</strong> las copias de <code>fd[1]</code>. Si el padre olvida cerrar su copia tras <code>fork()</code>, <code>read()</code> queda esperando.
+          </div>
+        </article>
+
+        <!-- 1.4 Condición de carrera vs Mutex -->
+        <article class="panel panel-container">
+          <div class="panel-header">
+            <div>
+              <span class="data-label">Apartado 1.4 · Sincronización POSIX</span>
+              <h3 class="panel-title">Contador compartido: carrera vs. <code>pthread_mutex_t</code></h3>
+            </div>
+            <span class="status-chip chip-sage" id="mutex-badge">Mutex: LIBRE</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group" style="flex: 1 1 200px;">
+              <label class="field-label" for="mutex-mode">Mecanismo de sincronización</label>
+              <select class="select-ctrl" id="mutex-mode" onchange="onMutexModeChange()">
+                <option value="none">Sin mutex (Condición de carrera)</option>
+                <option value="mutex">Con pthread_mutex_lock / unlock</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-race-step" onclick="stepRaceDemo()">Paso intercalado</button>
+            <button class="btn btn-sm" onclick="burstRaceDemo()">Ráfaga (+20 ops)</button>
+            <button class="btn btn-sm" onclick="resetRaceDemo()">Poner a 8</button>
+          </div>
+
+          <div class="grid-3-metrics">
+            <div class="metric-tile">
+              <span class="data-label">Esperado</span>
+              <span class="metric-value" id="race-expected">8</span>
+              <span class="metric-sub">Operaciones válidas</span>
+            </div>
+            <div class="metric-tile">
+              <span class="data-label">Valor en RAM</span>
+              <span class="metric-value" id="race-actual">8</span>
+              <span class="metric-sub">contador compartido</span>
+            </div>
+            <div class="metric-tile">
+              <span class="data-label">Perdidas</span>
+              <span class="metric-value" id="race-lost" style="color: var(--tertiary);">0</span>
+              <span class="metric-sub" id="race-lost-note">Sin corrupción</span>
+            </div>
+          </div>
+
+          <div class="thread-lanes">
+            <div class="thread-lane">
+              <span class="data-label">Hilo A · pthread_create</span>
+              <div class="step-pill" id="ta-s1">1. Leer: regA = contador</div>
+              <div class="step-pill" id="ta-s2">2. Sumar: regA = regA + 1</div>
+              <div class="step-pill" id="ta-s3">3. Escribir: contador = regA</div>
+            </div>
+            <div class="thread-lane">
+              <span class="data-label">Hilo B · pthread_create</span>
+              <div class="step-pill" id="tb-s1">1. Leer: regB = contador</div>
+              <div class="step-pill" id="tb-s2">2. Sumar: regB = regB + 1</div>
+              <div class="step-pill" id="tb-s3">3. Escribir: contador = regB</div>
+            </div>
+          </div>
+
+          <div class="well" id="race-diag" style="font-size: 0.85rem; color: var(--on-surface-variant);">
+            Pulsa <strong>Paso intercalado</strong> para ejecutar la secuencia instrucción a instrucción y comprobar si ambos hilos leen el mismo valor antes de escribir.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PESTAÑA 2: VIAJE DE DATOS Y ENCAPSULADO
+         ================================================================ -->
+    <section class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+      <div class="section-intro">
+        <div>
+          <h2 class="section-heading">Encapsulado TCP/IP y salto por Switch y Router</h2>
+          <p class="section-lede">
+            Comprueba cómo los bytes ASCII de la aplicación se envuelven en Transporte, IP y Trama Ethernet, y observa por qué las direcciones MAC cambian en cada salto mientras la IP permanece de extremo a extremo.
+          </p>
+        </div>
+        <button class="btn btn-sm" onclick="resetTab2()">
+          <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i> Vaciar caché ARP / MAC
+        </button>
+      </div>
+
+      <article class="panel">
+        <div class="field-row">
+          <div class="field-group" style="flex: 1 1 230px;">
+            <label class="field-label" for="net-scenario">Escenario de red</label>
+            <select class="select-ctrl" id="net-scenario" onchange="onNetScenarioChange()">
+              <option value="loopback">Bucle local (127.0.0.1 · sin red física)</option>
+              <option value="switch">Misma subred (192.168.10.0/24 · vía Switch L2)</option>
+              <option value="router">Otra subred (10.20.0.0/24 · Switch + Router)</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex: 0 1 170px;">
+            <label class="field-label" for="net-proto">Transporte (Capa 4)</label>
+            <select class="select-ctrl" id="net-proto" onchange="renderEncapStack()">
+              <option value="TCP">TCP · Puerto 5050</option>
+              <option value="UDP">UDP · Puerto 5050</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex: 1 1 180px;">
+            <label class="field-label" for="net-payload">Consulta ASCII + LF</label>
+            <input class="input-ctrl" id="net-payload" type="text" value="GET PC02" maxlength="32" oninput="renderEncapStack()">
+          </div>
+          <label class="toggle-check" style="min-height: 44px;">
+            <input type="checkbox" id="net-cable-cut" onchange="onNetScenarioChange()">
+            <span>Simular cable desconectado</span>
+          </label>
+          <button class="btn btn-primary" id="btn-send-packet" onclick="runPacketJourney()">
+            <i data-lucide="send" width="15" height="15" aria-hidden="true"></i> Enviar consulta
+          </button>
+          <button class="btn" id="btn-step-packet" onclick="stepPacketJourney()">
+            Paso a paso
+          </button>
+        </div>
+
+        <!-- Topología SVG animada -->
+        <div class="topology-stage">
+          <svg id="topology-svg" viewBox="0 0 920 185" width="100%" height="175" role="img" aria-label="Diagrama de red origen, switch, router y servidor">
+            <defs>
+              <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+              </marker>
+            </defs>
+
+            <!-- Links -->
+            <line id="link-pc-sw" x1="175" y1="88" x2="365" y2="88" stroke="var(--outline)" stroke-width="3" stroke-dasharray="0"></line>
+            <line id="link-sw-rt" x1="495" y1="88" x2="590" y2="88" stroke="var(--outline)" stroke-width="3"></line>
+            <line id="link-rt-srv" x1="710" y1="88" x2="765" y2="88" stroke="var(--outline)" stroke-width="3"></line>
+            <path id="link-loopback" d="M 95 42 C 95 10, 160 10, 160 42" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrow-cyan)" opacity="0"></path>
+
+            <!-- Node: PC Cliente -->
+            <g id="node-client">
+              <rect x="20" y="42" width="155" height="92" rx="8" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"></rect>
+              <text x="34" y="64" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">CLIENTE PC01</text>
+              <text id="svg-cli-ip" x="34" y="84" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12">192.168.10.12</text>
+              <text id="svg-cli-mac" x="34" y="102" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">MAC AA:BB:CC:10:00:12</text>
+              <text x="34" y="120" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">Puerto origen: 49152</text>
+            </g>
+
+            <!-- Node: Switch L2 -->
+            <g id="node-switch">
+              <rect x="365" y="48" width="130" height="80" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text x="380" y="70" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">SWITCH L2</text>
+              <text x="380" y="90" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Aprende MAC origen</text>
+              <text x="380" y="108" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Reenvía en VLAN 10</text>
+            </g>
+
+            <!-- Node: Router L3 -->
+            <g id="node-router">
+              <rect x="590" y="42" width="120" height="92" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text x="605" y="64" fill="var(--data-3)" font-family="var(--font-label)" font-size="11" font-weight="600">ROUTER GW</text>
+              <text x="605" y="82" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">In: 192.168.10.1</text>
+              <text x="605" y="98" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">Out: 10.20.0.1</text>
+              <text x="605" y="116" fill="var(--data-3)" font-family="var(--font-label)" font-size="10">Reescribe MAC · TTL-1</text>
+            </g>
+
+            <!-- Node: Servidor -->
+            <g id="node-server">
+              <rect x="765" y="42" width="140" height="92" rx="8" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5"></rect>
+              <text x="778" y="64" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">SERVIDOR AULA</text>
+              <text id="svg-srv-ip" x="778" y="84" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12">10.20.0.50</text>
+              <text id="svg-srv-mac" x="778" y="102" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">MAC DD:EE:FF:20:00:50</text>
+              <text x="778" y="120" fill="var(--primary)" font-family="var(--font-label)" font-size="10">Escucha :5050</text>
+            </g>
+
+            <!-- Animated Packet Marker -->
+            <g id="packet-orb" opacity="0" transform="translate(95, 88)">
+              <rect x="-24" y="-13" width="48" height="26" rx="13" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></rect>
+              <text x="0" y="4" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="10" font-weight="600">TRAMA</text>
+            </g>
+
+            <!-- Status label -->
+            <text id="svg-journey-caption" x="20" y="168" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="12">
+              Estado: listo para encapsular y enviar consulta.
+            </text>
+          </svg>
+        </div>
+
+        <div class="grid-2-asym">
+          <!-- Encapsulado por capas -->
+          <div class="encap-stack">
+            <span class="data-label">Pila de encapsulado · de aplicación a enlace</span>
+
+            <div class="encap-layer" id="layer-app">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>4. Aplicación (Protocolo de inventario)</strong>
+                <span class="status-chip chip-cyan">Bytes ASCII + LF</span>
+              </div>
+              <div class="encap-fields" id="fields-app"></div>
+            </div>
+
+            <div class="encap-layer" id="layer-trans">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong id="title-trans">3. Transporte (Segmento TCP)</strong>
+                <span class="status-chip chip-neutral" id="badge-trans">Fiable y ordenado</span>
+              </div>
+              <div class="encap-fields" id="fields-trans"></div>
+            </div>
+
+            <div class="encap-layer" id="layer-ip">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>2. Internet (Paquete IPv4)</strong>
+                <span class="status-chip chip-neutral" id="badge-ip">Encaminamiento</span>
+              </div>
+              <div class="encap-fields" id="fields-ip"></div>
+            </div>
+
+            <div class="encap-layer" id="layer-link">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>1. Enlace y Físico (Trama Ethernet / Bucle)</strong>
+                <span class="status-chip chip-neutral" id="badge-link">Salto local</span>
+              </div>
+              <div class="encap-fields" id="fields-link"></div>
+            </div>
+          </div>
+
+          <!-- Tablas Switch & ARP y Traza del viaje -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="well">
+              <span class="data-label">Tabla MAC del Switch L2 y Caché ARP</span>
+              <div id="switch-arp-tables" style="margin-top: var(--space-sm); font-family: var(--font-label); font-size: 0.8rem; display: flex; flex-direction: column; gap: var(--space-xs);"></div>
+            </div>
+
+            <div class="well" style="flex: 1;">
+              <span class="data-label">Bitácora del recorrido paso a paso</span>
+              <div id="journey-log" style="margin-top: var(--space-sm); font-family: var(--font-label); font-size: 0.8125rem; display: flex; flex-direction: column; gap: 6px; color: var(--on-surface-variant);">
+                Pulsa <strong>Enviar consulta</strong> o <strong>Paso a paso</strong> para observar cómo se construyen las cabeceras y cómo reacciona cada dispositivo.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         PESTAÑA 3: SIMULADOR DEL SERVIDOR INVENTARIO.C
+         ================================================================ -->
+    <section class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+      <div class="section-intro">
+        <div>
+          <h2 class="section-heading">Simulador de <code>inventario.c</code> y estados de sockets TCP</h2>
+          <p class="section-lede">
+            Inicia el servidor en <code>127.0.0.1:5050</code>, envía consultas desde la terminal y sigue en tiempo real qué línea del código C se ejecuta y cómo cambian las variables y descriptores.
+          </p>
+        </div>
+        <div class="btn-row">
+          <div class="field-group">
+            <label class="field-label" for="api-platform">API de sockets mostrada</label>
+            <select class="select-ctrl" id="api-platform" style="min-height: 36px; padding-top: 4px; padding-bottom: 4px;" onchange="renderSocketFsm()">
+              <option value="posix">POSIX / Linux (int fd · close · errno)</option>
+              <option value="winsock">Winsock / Windows (SOCKET · closesocket · WSAGetLastError)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2-asym">
+        <!-- Columna izquierda: Máquina de estados + Terminal -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <article class="panel panel-container">
+            <div class="panel-header">
+              <div>
+                <span class="data-label">Apartado 3.2 y 3.3 · Ciclo de vida</span>
+                <h3 class="panel-title">Diagrama de estados del socket</h3>
+              </div>
+              <span class="status-chip chip-neutral" id="srv-listen-badge">Servidor detenido</span>
+            </div>
+
+            <div class="fsm-grid">
+              <div class="fsm-column">
+                <span class="data-label">Servidor (<code>servir()</code>)</span>
+                <div class="fsm-node" id="fsm-s-socket"><span>1. socket(AF_INET, SOCK_STREAM)</span><span id="lbl-s-sock">fd=-</span></div>
+                <div class="fsm-arrow">↓</div>
+                <div class="fsm-node" id="fsm-s-bind"><span>2. bind(127.0.0.1:5050)</span><span>REUSEADDR</span></div>
+                <div class="fsm-arrow">↓</div>
+                <div class="fsm-node" id="fsm-s-listen"><span>3. listen(fd, 8)</span><span>Cola: 8</span></div>
+                <div class="fsm-arrow">↓</div>
+                <div class="fsm-node" id="fsm-s-accept"><span>4. accept(fd) → cliente_fd</span><span id="lbl-s-cli">esperando</span></div>
+                <div class="fsm-arrow">↓</div>
+                <div class="fsm-node" id="fsm-s-rw"><span>5. recv() → consultar() → send()</span><span id="lbl-s-rw">-</span></div>
+                <div class="fsm-arrow">↓</div>
+                <div class="fsm-node" id="fsm-s-close"><span>6. close(cliente_fd)</span><span>vuelve a accept</span></div>
+              </div>
+
+              <div class="fsm-column">
+                <span class="data-label">Cliente (<code>pedir()</code>)</span>
+                <div class="fsm-node" id="fsm-c-socket"><span>1. socket(AF_INET, SOCK_STREAM)</span><span id="lbl-c-sock">fd=-</span></div>
+                <div class="fsm-arrow">↓</div>
+                <div class="fsm-node" id="fsm-c-connect"><span>2. connect(127.0.0.1:5050)</span><span>SYN ↔ ACK</span></div>
+                <div class="fsm-arrow">↓</div>
+                <div class="fsm-node" id="fsm-c-send"><span>3. send(peticion + "\n")</span><span>bucle parcial</span></div>
+                <div class="fsm-arrow">↓</div>
+                <div class="fsm-node" id="fsm-c-recv"><span>4. leer_linea(fd, linea)</span><span>hasta LF</span></div>
+                <div class="fsm-arrow">↓</div>
+                <div class="fsm-node" id="fsm-c-close"><span>5. puts(linea) · close(fd)</span><span>fin proceso</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Terminal interactiva -->
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="data-label">Terminal Bash · Ubuntu GCC C17</span>
+                <h3 class="panel-title">Ejecución de cliente y servidor</h3>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" id="btn-start-srv" onclick="toggleServerState()">
+                  <i data-lucide="play" width="14" height="14" aria-hidden="true"></i> Arrancar servidor
+                </button>
+                <button class="btn btn-sm" onclick="clearTerminal()">Limpiar</button>
+              </div>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Comandos rápidos del manual">
+              <button class="btn btn-sm" onclick="runClientPreset('GET PC01')">GET PC01</button>
+              <button class="btn btn-sm" onclick="runClientPreset('GET PC02')">GET PC02</button>
+              <button class="btn btn-sm" onclick="runClientPreset('GET PC03')">GET PC03</button>
+              <button class="btn btn-sm" onclick="runClientPreset('GET PC99')">GET PC99</button>
+              <button class="btn btn-sm" onclick="runClientPreset('LIST PC01')">LIST PC01</button>
+              <button class="btn btn-sm" onclick="runClientPreset('GET PC02_TEXTO_EXCESIVO_QUE_SUPERA_LOS_48_BYTES_PERMITIDOS')">Texto &gt;48B</button>
+              <button class="btn btn-sm" onclick="runFragmentedTest()">Fragmentado ("GET P" + "C02")</button>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group" style="flex: 1 1 220px;">
+                <label class="field-label" for="cli-cmd-input">Comando manual para <code>./inventario cliente</code></label>
+                <input class="input-ctrl" id="cli-cmd-input" type="text" value="GET PC02" placeholder="GET PC02">
+              </div>
+              <div class="field-group" style="flex: 0 1 160px;">
+                <label class="field-label" for="exec-mode-c">Modo de traza</label>
+                <select class="select-ctrl" id="exec-mode-c">
+                  <option value="auto">Animado paso a paso</option>
+                  <option value="manual">Manual (botón Siguiente)</option>
+                </select>
+              </div>
+              <button class="btn btn-sage" id="btn-run-cli" onclick="runCustomClientCmd()">Enviar</button>
+              <button class="btn" id="btn-next-c-step" onclick="advanceCStep()" disabled>Siguiente línea →</button>
+            </div>
+
+            <div class="terminal-box" id="c-terminal" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <!-- Columna derecha: Código fuente inventario.c + Variables en vivo -->
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="data-label">Anexo · Código fuente de referencia</span>
+              <h3 class="panel-title"><code>inventario.c</code> · Traza en vivo</h3>
+            </div>
+            <span class="status-chip chip-cyan" id="c-active-fn">main() en espera</span>
+          </div>
+
+          <div class="well" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); font-family: var(--font-label); font-size: 0.78rem;">
+            <div><code>fd escucha:</code> <span id="var-fd-listen" style="color: var(--primary);">-</span></div>
+            <div><code>cliente_fd:</code> <span id="var-fd-cli" style="color: var(--primary);">-</span></div>
+            <div><code>usados / MAX:</code> <span id="var-usados" style="color: var(--data-3);">0 / 48</span></div>
+            <div><code>linea[49]:</code> <span id="var-linea" style="color: var(--on-surface);">""</span></div>
+            <div style="grid-column: 1 / -1;"><code>respuesta:</code> <span id="var-respuesta" style="color: var(--tertiary);">-</span></div>
+          </div>
+
+          <div class="code-viewer" id="c-code-viewer" aria-label="Código fuente de inventario.c"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PESTAÑA 4: SEGURIDAD Y DEPURACIÓN
+         ================================================================ -->
+    <section class="tab-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
+      <div class="section-intro">
+        <div>
+          <h2 class="section-heading">Seguridad defensiva, exposición y diagnóstico por capas</h2>
+          <p class="section-lede">
+            Comprueba cómo afecta vincular el socket a <code>127.0.0.1</code> frente a <code>0.0.0.0</code>, qué protege TLS 1.3 ante capturas de red y en qué capa exacta fallan «Conexión rechazada» o «Timeout».
+          </p>
+        </div>
+        <button class="btn btn-sm" onclick="resetTab4()">
+          <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i> Restablecer escenario seguro
+        </button>
+      </div>
+
+      <article class="panel">
+        <div class="field-row">
+          <div class="field-group" style="flex: 1 1 200px;">
+            <label class="field-label" for="sec-bind">Dirección bind() del servidor</label>
+            <select class="select-ctrl" id="sec-bind" onchange="evaluateSecurityScenario()">
+              <option value="127.0.0.1">127.0.0.1:5050 (Solo bucle local)</option>
+              <option value="0.0.0.0">0.0.0.0:5050 (Todas las interfaces IPv4)</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="flex: 1 1 200px;">
+            <label class="field-label" for="sec-origin">Origen de la conexión</label>
+            <select class="select-ctrl" id="sec-origin" onchange="evaluateSecurityScenario()">
+              <option value="local">Localhost (127.0.0.1)</option>
+              <option value="classroom">PC Aula (192.168.10.25 · autorizada)</option>
+              <option value="guest">Wi-Fi Invitados (172.16.99.40 · aislada)</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="flex: 1 1 210px;">
+            <label class="field-label" for="sec-tls">Protección en aplicación (4.4)</label>
+            <select class="select-ctrl" id="sec-tls" onchange="evaluateSecurityScenario()">
+              <option value="plain">Sin TLS (TCP en texto plano)</option>
+              <option value="tls_valid">TLS 1.3 · Certificado válido</option>
+              <option value="tls_bad">TLS 1.3 · Certificado no confiable / caducado</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="flex: 1 1 210px;">
+            <label class="field-label" for="sec-fault">Simulación de fallo / red</label>
+            <select class="select-ctrl" id="sec-fault" onchange="evaluateSecurityScenario()">
+              <option value="none">Servicio operativo (sin fallo)</option>
+              <option value="refused">Conexión rechazada (ECONNREFUSED)</option>
+              <option value="timeout">Timeout (SO_RCVTIMEO / DROP)</option>
+            </select>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-2-asym">
+        <!-- Diagnóstico por capas -->
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="data-label">Apartado 3.4 y 4.1 · Localizador de fallos</span>
+              <h3 class="panel-title">Comprobación ordenada por capas</h3>
+            </div>
+            <span class="status-chip chip-sage" id="sec-verdict-chip">Conexión permitida</span>
+          </div>
+
+          <div class="sec-layers" id="sec-layers-list"></div>
+
+          <div class="well" id="sec-recommendation" style="font-size: 0.875rem;"></div>
+        </article>
+
+        <!-- Evidencias: ss -ltnp, Wireshark, Log auditoría -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="data-label">Apartado 4.2 · Observación local</span>
+                <h3 class="panel-title">Salida de <code>ss -ltnp</code></h3>
+              </div>
+            </div>
+            <div class="well" id="sec-ss-output" style="font-family: var(--font-label); font-size: 0.78rem; white-space: pre-wrap; color: var(--primary);"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="data-label">Apartado 4.4 · Tráfico capturado</span>
+                <h3 class="panel-title">Vista de captura (Wireshark)</h3>
+              </div>
+              <span class="status-chip chip-neutral" id="sec-wire-badge">Texto plano</span>
+            </div>
+            <div class="well" id="sec-wireshark-output" style="font-family: var(--font-label); font-size: 0.78rem; white-space: pre-wrap;"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="data-label">Apartado 3.4 y 4.1 · Trazabilidad</span>
+                <h3 class="panel-title">Registro de auditoría del servicio</h3>
+              </div>
+            </div>
+            <div class="well" id="sec-audit-output" style="font-family: var(--font-label); font-size: 0.78rem; white-space: pre-wrap; color: var(--on-surface-variant);"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <span>Fuente: Manual del alumnado UF1288 (IFCT0609 / MF0964_3) · Tests complementarios A, B, C y D.</span>
+      <span>Laboratorio autónomo · Ubuntu, Bash, GCC C17 y comparativas POSIX/Winsock.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       ESTADO GLOBAL Y PERSISTENCIA
+       ===================================================================== */
+    const appState = {
+      activeTab: 1,
+      fork: {
+        childPid: null,
+        parentVal: 8,
+        childVal: 8,
+        childProgram: 'inventario',
+        childExited: false,
+        childReaped: false
+      },
+      pipe: {
+        buffer: [],
+        received: '',
+        writerChildOpen: true,
+        writerParentOpen: true,
+        readerOpen: true
+      },
+      race: {
+        mode: 'none',
+        expected: 8,
+        actual: 8,
+        lost: 0,
+        stepPhase: 0,
+        regA: null,
+        regB: null
+      },
+      net: {
+        scenario: 'loopback',
+        proto: 'TCP',
+        payload: 'GET PC02',
+        cableCut: false,
+        arpResolved: false,
+        macLearned: false,
+        stepIdx: 0
+      },
+      cSim: {
+        serverRunning: false,
+        execMode: 'auto',
+        stepTimer: null,
+        traceQueue: [],
+        tracePos: 0,
+        lastCmd: 'GET PC02'
+      },
+      security: {
+        bindAddr: '127.0.0.1',
+        origin: 'local',
+        tls: 'plain',
+        fault: 'none'
+      }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            activeTab: appState.activeTab,
+            raceMode: appState.race.mode,
+            netScenario: appState.net.scenario,
+            netProto: appState.net.proto,
+            cServerRunning: appState.cSim.serverRunning,
+            security: appState.security
+          });
+        }
+      } catch (e) {
+        /* Ignorar en entornos sin host */
+      }
+    }
+
+    function switchTab(tabNum) {
+      appState.activeTab = tabNum;
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`tab-${i}`);
+        const panel = document.getElementById(`panel-${i}`);
+        if (btn) {
+          btn.classList.toggle('is-active', i === tabNum);
+          btn.setAttribute('aria-selected', i === tabNum ? 'true' : 'false');
+        }
+        if (panel) {
+          panel.classList.toggle('is-active', i === tabNum);
+        }
+      }
+      persistState();
+    }
+
+    /* =====================================================================
+       PESTAÑA 1: CONCURRENCIA E IPC
+       ===================================================================== */
+    function renderForkArena() {
+      const arena = document.getElementById('proc-arena');
+      if (!arena) return;
+      const f = appState.fork;
+
+      let html = `
+        <div class="proc-card">
+          <div class="proc-meta">
+            <span class="status-chip chip-sage">PROCESO PADRE</span>
+            <span class="data-label">PID 1042</span>
+          </div>
+          <div class="var-box"><span>programa:</span><strong>inventario</strong></div>
+          <div class="var-box"><span>inventario_pc02:</span><strong>${f.parentVal}</strong></div>
+          <div class="var-box"><span>retorno fork():</span><strong>${f.childPid ? f.childPid : 'sin invocar'}</strong></div>
+          <div class="var-box"><span>estado waitpid:</span><strong>${f.childReaped ? 'Hijo recogido (0)' : (f.childExited ? 'Pendiente recoger' : 'En ejecución')}</strong></div>
+        </div>
+      `;
+
+      if (f.childPid) {
+        const cardClass = f.childReaped ? 'proc-card is-child is-terminated' : (f.childExited ? 'proc-card is-child is-zombie' : 'proc-card is-child');
+        const badgeText = f.childReaped ? 'FINALIZADO Y RECOGIDO' : (f.childExited ? 'ZOMBIE (esperando waitpid)' : 'PROCESO HIJO ACTIVO');
+        const badgeClass = f.childReaped ? 'chip-neutral' : (f.childExited ? 'chip-amber' : 'chip-cyan');
+        html += `
+          <div class="${cardClass}">
+            <div class="proc-meta">
+              <span class="status-chip ${badgeClass}">${badgeText}</span>
+              <span class="data-label">PID ${f.childPid} (PPID 1042)</span>
+            </div>
+            <div class="var-box"><span>programa:</span><strong>${f.childProgram}</strong></div>
+            <div class="var-box"><span>inventario_pc02 (copia):</span><strong style="color: ${f.childVal !== f.parentVal ? 'var(--data-3)' : 'var(--on-surface)'};">${f.childVal}</strong></div>
+            <div class="var-box"><span>retorno fork():</span><strong>0</strong></div>
+            <div class="var-box"><span>espacio de direcciones:</span><strong>Independiente (COW)</strong></div>
+          </div>
+        `;
+      }
+      arena.innerHTML = html;
+
+      const btnFork = document.getElementById('btn-fork');
+      const btnMod = document.getElementById('btn-child-write');
+      const btnExec = document.getElementById('btn-child-exec');
+      const btnExit = document.getElementById('btn-child-exit');
+      const btnWait = document.getElementById('btn-waitpid');
+
+      if (btnFork) btnFork.disabled = Boolean(f.childPid && !f.childReaped);
+      if (btnMod) btnMod.disabled = !f.childPid || f.childExited || f.childReaped;
+      if (btnExec) btnExec.disabled = !f.childPid || f.childExited || f.childReaped || f.childProgram === 'informe';
+      if (btnExit) btnExit.disabled = !f.childPid || f.childExited || f.childReaped;
+      if (btnWait) btnWait.disabled = !f.childPid || !f.childExited || f.childReaped;
+    }
+
+    function setForkLog(msg) {
+      const el = document.getElementById('fork-log-text');
+      if (el) el.innerHTML = msg;
+    }
+
+    function simFork() {
+      appState.fork = {
+        childPid: 1043,
+        parentVal: 8,
+        childVal: 8,
+        childProgram: 'inventario',
+        childExited: false,
+        childReaped: false
+      };
+      renderForkArena();
+      setForkLog(`<code>fork()</code> ha duplicado el proceso: el padre (PID 1042) recibe <strong>1043</strong> y el hijo (PID 1043) recibe <strong>0</strong>. Ambos parten con <code>inventario_pc02 = 8</code> en espacios de direcciones separados.`);
+    }
+
+    function simChildModify() {
+      if (!appState.fork.childPid || appState.fork.childExited) return;
+      appState.fork.childVal = 99;
+      renderForkArena();
+      setForkLog(`El hijo (PID 1043) asignó <code>inventario_pc02 = 99</code>. Como cada proceso posee su propio espacio de direcciones (Copy-on-Write), el padre (PID 1042) <strong>sigue observando 8</strong>.`);
+    }
+
+    function simChildExec() {
+      if (!appState.fork.childPid || appState.fork.childExited) return;
+      appState.fork.childProgram = 'informe';
+      renderForkArena();
+      setForkLog(`El hijo llamó a <code>exec("informe")</code>: el código en memoria se sustituye por el programa <code>informe</code>, pero su <strong>PID 1043 se conserva</strong> intacto.`);
+    }
+
+    function simChildExit() {
+      if (!appState.fork.childPid || appState.fork.childExited) return;
+      appState.fork.childExited = true;
+      renderForkArena();
+      setForkLog(`El hijo (PID 1043) finalizó tras recibir <code>SIGTERM</code> / ejecutar <code>exit(0)</code>. Permanece en estado <strong>zombie</strong> conservando su código de salida hasta que el padre ejecute <code>waitpid()</code>.`);
+    }
+
+    function simWaitpid() {
+      if (!appState.fork.childExited) return;
+      appState.fork.childReaped = true;
+      renderForkArena();
+      setForkLog(`El padre ejecutó <code>waitpid(1043, &estado, 0)</code>: recogió el estado de salida del hijo y liberó su entrada en la tabla de procesos.`);
+    }
+
+    /* Pipe simulator */
+    function renderPipe() {
+      const track = document.getElementById('pipe-buffer-track');
+      const recEl = document.getElementById('pipe-received-text');
+      const chip = document.getElementById('pipe-status-chip');
+      const diag = document.getElementById('pipe-diag');
+      if (!track || !recEl || !chip || !diag) return;
+
+      if (appState.pipe.buffer.length === 0) {
+        track.innerHTML = `<span style="color: var(--on-surface-variant); font-size: 0.8rem;">(Búfer vacío · 0 bytes)</span>`;
+      } else {
+        track.innerHTML = appState.pipe.buffer.map(ch => `<span class="byte-chunk">${escapeHtml(ch)}</span>`).join('');
+      }
+
+      recEl.textContent = JSON.stringify(appState.pipe.received);
+
+      const anyWriterOpen = appState.pipe.writerChildOpen || appState.pipe.writerParentOpen;
+      if (!appState.pipe.readerOpen) {
+        chip.className = 'status-chip chip-error';
+        chip.textContent = 'fd[0] cerrado · Riesgo SIGPIPE';
+      } else if (!anyWriterOpen && appState.pipe.buffer.length === 0) {
+        chip.className = 'status-chip chip-sage';
+        chip.textContent = 'Todos fd[1] cerrados · EOF listo';
+      } else if (!appState.pipe.writerChildOpen && appState.pipe.writerParentOpen && appState.pipe.buffer.length === 0) {
+        chip.className = 'status-chip chip-amber';
+        chip.textContent = 'fd[1] padre abierto · Bloqueado sin EOF';
+      } else {
+        chip.className = 'status-chip chip-cyan';
+        chip.textContent = `Bytes en búfer: ${appState.pipe.buffer.length}`;
+      }
+    }
+
+    function updatePipeState() {
+      const cChild = document.getElementById('chk-writer-child');
+      const cParent = document.getElementById('chk-writer-parent');
+      const cReader = document.getElementById('chk-reader-open');
+      const diag = document.getElementById('pipe-diag');
+      appState.pipe.writerChildOpen = cChild ? cChild.checked : true;
+      appState.pipe.writerParentOpen = cParent ? cParent.checked : true;
+      appState.pipe.readerOpen = cReader ? cReader.checked : true;
+
+      const anyWriter = appState.pipe.writerChildOpen || appState.pipe.writerParentOpen;
+      if (diag) {
+        if (!appState.pipe.readerOpen) {
+          diag.innerHTML = `<strong style="color: var(--error);">Lector cerrado (fd[0]):</strong> cualquier llamada <code>write(fd[1])</code> recibirá la señal <code>SIGPIPE</code> y, si se ignora, fallará con <code>EPIPE</code>.`;
+        } else if (!appState.pipe.writerChildOpen && appState.pipe.writerParentOpen) {
+          diag.innerHTML = `<strong style="color: var(--data-3);">Fuga de descriptor tras fork():</strong> el hijo cerró su <code>fd[1]</code>, pero el padre aún conserva su copia abierta. El lector <strong>no recibirá EOF</strong> y se bloqueará indefinidamente.`;
+        } else if (!anyWriter) {
+          diag.innerHTML = `<strong style="color: var(--tertiary);">Todas las escrituras cerradas:</strong> cuando se vacíe el búfer, <code>read(fd[0])</code> devolverá <code>0</code> (EOF limpio).`;
+        } else {
+          diag.innerHTML = `Canal operativo: la tubería transporta un flujo continuo de bytes sin fronteras automáticas de mensaje.`;
+        }
+      }
+      renderPipe();
+    }
+
+    function pipeWrite() {
+      const inp = document.getElementById('pipe-msg-input');
+      const diag = document.getElementById('pipe-diag');
+      const anyWriter = appState.pipe.writerChildOpen || appState.pipe.writerParentOpen;
+      if (!anyWriter) {
+        if (diag) diag.innerHTML = `<strong style="color: var(--error);">Error:</strong> ningún descriptor <code>fd[1]</code> está abierto para escribir.`;
+        return;
+      }
+      if (!appState.pipe.readerOpen) {
+        if (diag) diag.innerHTML = `<strong style="color: var(--error);">SIGPIPE / EPIPE:</strong> el extremo lector <code>fd[0]</code> está cerrado; el núcleo aborta la escritura.`;
+        renderPipe();
+        return;
+      }
+      const raw = (inp ? inp.value : 'PC02:8\\n').replace(/\\n/g, '\n');
+      for (const ch of raw) {
+        appState.pipe.buffer.push(ch === '\n' ? '\\n' : ch);
+      }
+      if (diag) diag.innerHTML = `Escritos <strong>${raw.length} bytes</strong> en <code>fd[1]</code>. Los bytes quedan en cola FIFO dentro del núcleo.`;
+      renderPipe();
+    }
+
+    function pipeRead(partial) {
+      const diag = document.getElementById('pipe-diag');
+      if (!appState.pipe.readerOpen) {
+        if (diag) diag.innerHTML = `<strong style="color: var(--error);">EBADF:</strong> el descriptor <code>fd[0]</code> está cerrado.`;
+        return;
+      }
+      if (appState.pipe.buffer.length === 0) {
+        const anyWriter = appState.pipe.writerChildOpen || appState.pipe.writerParentOpen;
+        if (!anyWriter) {
+          if (diag) diag.innerHTML = `<strong style="color: var(--tertiary);">read(fd[0]) == 0 (EOF):</strong> búfer agotado y sin escritores abiertos. El consumidor termina ordenadamente.`;
+        } else {
+          if (diag) diag.innerHTML = `<strong style="color: var(--data-3);">read(fd[0]) bloqueado:</strong> no hay bytes disponibles, pero aún existe al menos un <code>fd[1]</code> abierto.`;
+        }
+        return;
+      }
+      const count = partial ? Math.min(4, appState.pipe.buffer.length) : appState.pipe.buffer.length;
+      const taken = appState.pipe.buffer.splice(0, count);
+      const str = taken.map(x => x === '\\n' ? '\n' : x).join('');
+      appState.pipe.received += str;
+      if (diag) {
+        diag.innerHTML = partial
+          ? `Lectura parcial: <code>read()</code> devolvió <strong>${count} bytes</strong>. Quedan ${appState.pipe.buffer.length} bytes pendientes en la tubería.`
+          : `Leídos <strong>${count} bytes</strong> de <code>fd[0]</code> hasta vaciar el búfer actual.`;
+      }
+      renderPipe();
+    }
+
+    /* Mutex & Race simulator */
+    function onMutexModeChange() {
+      const sel = document.getElementById('mutex-mode');
+      appState.race.mode = sel ? sel.value : 'none';
+      resetRaceDemo();
+      persistState();
+    }
+
+    function updateRaceUI(badgeState, diagText) {
+      const expEl = document.getElementById('race-expected');
+      const actEl = document.getElementById('race-actual');
+      const lostEl = document.getElementById('race-lost');
+      const lostNote = document.getElementById('race-lost-note');
+      const badge = document.getElementById('mutex-badge');
+      const diag = document.getElementById('race-diag');
+
+      if (expEl) expEl.textContent = String(appState.race.expected);
+      if (actEl) actEl.textContent = String(appState.race.actual);
+      if (lostEl) {
+        lostEl.textContent = String(appState.race.lost);
+        lostEl.style.color = appState.race.lost > 0 ? 'var(--error)' : 'var(--tertiary)';
+      }
+      if (lostNote) {
+        lostNote.textContent = appState.race.lost > 0 ? 'Actualización perdida' : 'Sincronizado';
+      }
+      if (badge && badgeState) {
+        badge.className = badgeState.cls;
+        badge.textContent = badgeState.text;
+      }
+      if (diag && diagText) {
+        diag.innerHTML = diagText;
+      }
+    }
+
+    function clearThreadPills() {
+      ['ta-s1', 'ta-s2', 'ta-s3', 'tb-s1', 'tb-s2', 'tb-s3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = 'step-pill';
+      });
+    }
+
+    function stepRaceDemo() {
+      const r = appState.race;
+      clearThreadPills();
+
+      if (r.mode === 'none') {
+        /* 4-step deliberate race condition */
+        r.stepPhase = (r.stepPhase % 4) + 1;
+        if (r.stepPhase === 1) {
+          r.regA = r.actual;
+          const p = document.getElementById('ta-s1');
+          if (p) p.classList.add('is-running');
+          updateRaceUI({ cls: 'status-chip chip-error', text: 'Sin Mutex (expuesto)' },
+            `<strong>Paso 1/4:</strong> Hilo A lee <code>contador</code> (${r.regA}) en su registro privado <code>regA</code>.`);
+        } else if (r.stepPhase === 2) {
+          r.regB = r.actual;
+          const p1 = document.getElementById('ta-s2');
+          const p2 = document.getElementById('tb-s1');
+          if (p1) p1.classList.add('is-running');
+          if (p2) p2.classList.add('is-collision');
+          updateRaceUI({ cls: 'status-chip chip-error', text: 'Sin Mutex (colisión)' },
+            `<strong>Paso 2/4 (Intercalación!):</strong> El planificador conmuta al Hilo B antes de que A escriba. Hilo B también lee <code>${r.regB}</code>!`);
+        } else if (r.stepPhase === 3) {
+          r.actual = r.regA + 1;
+          r.expected += 1;
+          const p1 = document.getElementById('ta-s3');
+          const p2 = document.getElementById('tb-s2');
+          if (p1) p1.classList.add('is-running');
+          if (p2) p2.classList.add('is-running');
+          updateRaceUI({ cls: 'status-chip chip-error', text: 'Sin Mutex (colisión)' },
+            `<strong>Paso 3/4:</strong> Hilo A escribe <code>${r.actual}</code>. Hilo B ya sumó sobre su copia obsoleta (${r.regB} + 1).`);
+        } else if (r.stepPhase === 4) {
+          r.actual = r.regB + 1;
+          r.expected += 1;
+          r.lost = r.expected - r.actual;
+          const p2 = document.getElementById('tb-s3');
+          if (p2) p2.classList.add('is-collision');
+          updateRaceUI({ cls: 'status-chip chip-error', text: 'Condición de carrera' },
+            `<strong style="color: var(--error);">Paso 4/4 (Pérdida!):</strong> Hilo B sobrescribe <code>contador = ${r.actual}</code>. Se realizaron 2 incrementos (esperado ${r.expected}), pero solo sobrevivió 1.`);
+        }
+      } else {
+        /* Protected with mutex */
+        r.stepPhase = (r.stepPhase % 4) + 1;
+        if (r.stepPhase === 1) {
+          r.regA = r.actual;
+          const p1 = document.getElementById('ta-s1');
+          const p2 = document.getElementById('tb-s1');
+          if (p1) p1.classList.add('is-running');
+          if (p2) p2.classList.add('is-waiting');
+          updateRaceUI({ cls: 'status-chip chip-amber', text: 'Mutex: BLOQUEADO (Hilo A)' },
+            `<strong>Paso 1/4:</strong> Hilo A adquiere el mutex y lee <code>${r.regA}</code>. Hilo B intenta <code>pthread_mutex_lock</code> y queda suspendido.`);
+        } else if (r.stepPhase === 2) {
+          r.actual = r.regA + 1;
+          r.expected += 1;
+          const p1 = document.getElementById('ta-s3');
+          const p2 = document.getElementById('tb-s1');
+          if (p1) p1.classList.add('is-running');
+          if (p2) p2.classList.add('is-waiting');
+          updateRaceUI({ cls: 'status-chip chip-sage', text: 'Mutex: LIBERADO por A' },
+            `<strong>Paso 2/4:</strong> Hilo A completa la suma, escribe <code>${r.actual}</code> y ejecuta <code>pthread_mutex_unlock</code>.`);
+        } else if (r.stepPhase === 3) {
+          r.regB = r.actual;
+          const p2 = document.getElementById('tb-s1');
+          if (p2) p2.classList.add('is-running');
+          updateRaceUI({ cls: 'status-chip chip-amber', text: 'Mutex: BLOQUEADO (Hilo B)' },
+            `<strong>Paso 3/4:</strong> Hilo B despierta, adquiere el mutex y lee el valor actualizado <code>${r.regB}</code>.`);
+        } else if (r.stepPhase === 4) {
+          r.actual = r.regB + 1;
+          r.expected += 1;
+          r.lost = r.expected - r.actual;
+          const p2 = document.getElementById('tb-s3');
+          if (p2) p2.classList.add('is-running');
+          updateRaceUI({ cls: 'status-chip chip-sage', text: 'Mutex: LIBRE' },
+            `<strong style="color: var(--tertiary);">Paso 4/4 (Íntegro):</strong> Hilo B escribe <code>${r.actual}</code> y libera el mutex. Esperado = ${r.expected}, Real = ${r.actual}.`);
+        }
+      }
+    }
+
+    function burstRaceDemo() {
+      const r = appState.race;
+      clearThreadPills();
+      r.stepPhase = 0;
+      if (r.mode === 'none') {
+        r.expected += 20;
+        /* Simulate lost updates realistically */
+        const lostNow = 6 + Math.floor(Math.random() * 5);
+        r.actual += (20 - lostNow);
+        r.lost = r.expected - r.actual;
+        updateRaceUI({ cls: 'status-chip chip-error', text: 'Carrera detectada' },
+          `Ejecutadas 20 operaciones concurrentes sin mutex: <strong>se perdieron ${lostNow} actualizaciones</strong> por lecturas simultáneas de un mismo valor.`);
+      } else {
+        r.expected += 20;
+        r.actual += 20;
+        r.lost = 0;
+        updateRaceUI({ cls: 'status-chip chip-sage', text: 'Mutex: LIBRE' },
+          `Ejecutadas 20 operaciones concurrentes protegidas por <code>pthread_mutex_t</code>: <strong>0 actualizaciones perdidas</strong>.`);
+      }
+    }
+
+    function resetRaceDemo() {
+      clearThreadPills();
+      appState.race.expected = 8;
+      appState.race.actual = 8;
+      appState.race.lost = 0;
+      appState.race.stepPhase = 0;
+      const chip = appState.race.mode === 'none'
+        ? { cls: 'status-chip chip-error', text: 'Sin Mutex (expuesto)' }
+        : { cls: 'status-chip chip-sage', text: 'Mutex: LIBRE' };
+      updateRaceUI(chip, `Contador reiniciado a <strong>8</strong>. Pulsa <strong>Paso intercalado</strong> o <strong>Ráfaga</strong>.`);
+    }
+
+    function resetTab1() {
+      appState.fork = { childPid: null, parentVal: 8, childVal: 8, childProgram: 'inventario', childExited: false, childReaped: false };
+      renderForkArena();
+      setForkLog(`Proceso padre iniciado con PID 1042 y <code>inventario_pc02 = 8</code>.`);
+      appState.pipe = { buffer: [], received: '', writerChildOpen: true, writerParentOpen: true, readerOpen: true };
+      const c1 = document.getElementById('chk-writer-child'); if (c1) c1.checked = true;
+      const c2 = document.getElementById('chk-writer-parent'); if (c2) c2.checked = true;
+      const c3 = document.getElementById('chk-reader-open'); if (c3) c3.checked = true;
+      updatePipeState();
+      resetRaceDemo();
+    }
+
+    /* =====================================================================
+       PESTAÑA 2: VIAJE DE DATOS Y ENCAPSULADO
+       ===================================================================== */
+    function onNetScenarioChange() {
+      const s = document.getElementById('net-scenario');
+      const cut = document.getElementById('net-cable-cut');
+      appState.net.scenario = s ? s.value : 'loopback';
+      appState.net.cableCut = cut ? cut.checked : false;
+      appState.net.stepIdx = 0;
+      renderEncapStack();
+      renderTopology();
+      persistState();
+    }
+
+    function getNetContext() {
+      const sc = appState.net.scenario;
+      const protoEl = document.getElementById('net-proto');
+      const payEl = document.getElementById('net-payload');
+      const proto = protoEl ? protoEl.value : 'TCP';
+      const payload = (payEl ? payEl.value : 'GET PC02') || 'GET PC02';
+
+      if (sc === 'loopback') {
+        return {
+          scenario: sc, proto, payload,
+          srcIp: '127.0.0.1', dstIp: '127.0.0.1', ttl: 64,
+          srcMac: '00:00:00:00:00:00 (lo)', dstMac: '00:00:00:00:00:00 (lo)',
+          nextHopMac: '00:00:00:00:00:00 (lo)',
+          medium: 'Interfaz lógica de bucle local'
+        };
+      }
+      if (sc === 'switch') {
+        return {
+          scenario: sc, proto, payload,
+          srcIp: '192.168.10.12', dstIp: '192.168.10.50', ttl: 64,
+          srcMac: 'AA:BB:CC:10:00:12', dstMac: 'AA:BB:CC:10:00:50',
+          nextHopMac: 'AA:BB:CC:10:00:50',
+          medium: 'Ethernet · Cobre / Switch L2'
+        };
+      }
+      return {
+        scenario: sc, proto, payload,
+        srcIp: '192.168.10.12', dstIp: '10.20.0.50', ttl: 64,
+        srcMac: 'AA:BB:CC:10:00:12', dstMac: '00:11:22:RR:01:01 (Router GW)',
+        hop2SrcMac: '00:11:22:RR:02:01 (Router Out)',
+        hop2DstMac: 'DD:EE:FF:20:00:50 (Servidor)',
+        medium: 'Ethernet · Switch + Router L3'
+      };
+    }
+
+    function renderEncapStack(hopStage) {
+      const ctx = getNetContext();
+      const fApp = document.getElementById('fields-app');
+      const fTrans = document.getElementById('fields-trans');
+      const fIp = document.getElementById('fields-ip');
+      const fLink = document.getElementById('fields-link');
+      const tTrans = document.getElementById('title-trans');
+      const bTrans = document.getElementById('badge-trans');
+      const bIp = document.getElementById('badge-ip');
+      const bLink = document.getElementById('badge-link');
+
+      if (fApp) {
+        fApp.innerHTML = `
+          <span class="encap-field">Datos: "${escapeHtml(ctx.payload)}\\n"</span>
+          <span class="encap-field">Longitud: ${ctx.payload.length + 1} bytes</span>
+          <span class="encap-field">Delimitador: LF (0x0A)</span>
+        `;
+      }
+
+      if (tTrans) tTrans.textContent = ctx.proto === 'TCP' ? '3. Transporte (Segmento TCP)' : '3. Transporte (Datagrama UDP)';
+      if (bTrans) bTrans.textContent = ctx.proto === 'TCP' ? 'Flujo fiable · ACK' : 'Sin conexión · Sin ACK';
+      if (fTrans) {
+        fTrans.innerHTML = ctx.proto === 'TCP'
+          ? `<span class="encap-field">Src Port: 49152</span><span class="encap-field">Dst Port: 5050</span><span class="encap-field">Flags: PSH, ACK</span><span class="encap-field">Seq: 1</span>`
+          : `<span class="encap-field">Src Port: 49152</span><span class="encap-field">Dst Port: 5050</span><span class="encap-field">Len: ${ctx.payload.length + 9} B</span><span class="encap-field">Sin retransmisión</span>`;
+      }
+
+      const currentTtl = hopStage === 'after_router' ? ctx.ttl - 1 : ctx.ttl;
+      if (bIp) bIp.textContent = hopStage === 'after_router' ? 'TTL decrementado (-1)' : (ctx.scenario === 'loopback' ? 'Loopback local' : 'Encaminamiento');
+      if (fIp) {
+        fIp.innerHTML = `
+          <span class="encap-field">IP Origen: ${ctx.srcIp}</span>
+          <span class="encap-field">IP Destino: ${ctx.dstIp}</span>
+          <span class="encap-field">TTL: ${currentTtl}</span>
+          <span class="encap-field">Proto: ${ctx.proto === 'TCP' ? '6 (TCP)' : '17 (UDP)'}</span>
+        `;
+      }
+
+      let macO = ctx.srcMac;
+      let macD = ctx.dstMac;
+      if (hopStage === 'after_router' && ctx.scenario === 'router') {
+        macO = ctx.hop2SrcMac;
+        macD = ctx.hop2DstMac;
+      }
+      if (bLink) bLink.textContent = hopStage === 'after_router' ? 'Nueva trama en salida!' : ctx.medium;
+      if (fLink) {
+        fLink.innerHTML = `
+          <span class="encap-field">MAC Origen: ${macO}</span>
+          <span class="encap-field">MAC Destino: ${macD}</span>
+          <span class="encap-field">EtherType: 0x0800 (IPv4)</span>
+        `;
+      }
+    }
+
+    function renderTopology() {
+      const ctx = getNetContext();
+      const swNode = document.getElementById('node-switch');
+      const rtNode = document.getElementById('node-router');
+      const srvNode = document.getElementById('node-server');
+      const l1 = document.getElementById('link-pc-sw');
+      const l2 = document.getElementById('link-sw-rt');
+      const l3 = document.getElementById('link-rt-srv');
+      const lLoop = document.getElementById('link-loopback');
+      const cliIp = document.getElementById('svg-cli-ip');
+      const cliMac = document.getElementById('svg-cli-mac');
+      const srvIp = document.getElementById('svg-srv-ip');
+      const srvMac = document.getElementById('svg-srv-mac');
+
+      if (cliIp) cliIp.textContent = ctx.srcIp;
+      if (cliMac) cliMac.textContent = ctx.scenario === 'loopback' ? 'MAC 00:00:00:00:00:00' : 'MAC AA:BB:CC:10:00:12';
+      if (srvIp) srvIp.textContent = ctx.dstIp;
+      if (srvMac) srvMac.textContent = ctx.scenario === 'switch' ? 'MAC AA:BB:CC:10:00:50' : (ctx.scenario === 'router' ? 'MAC DD:EE:FF:20:00:50' : '127.0.0.1:5050');
+
+      const isLoop = ctx.scenario === 'loopback';
+      const isSw = ctx.scenario === 'switch';
+      if (swNode) swNode.setAttribute('opacity', isLoop ? '0.2' : '1');
+      if (rtNode) rtNode.setAttribute('opacity', ctx.scenario === 'router' ? '1' : '0.2');
+      if (srvNode) srvNode.setAttribute('opacity', isLoop ? '0.25' : '1');
+      if (lLoop) lLoop.setAttribute('opacity', isLoop ? '1' : '0');
+
+      const cutStroke = appState.net.cableCut ? 'var(--error)' : 'var(--outline)';
+      const cutDash = appState.net.cableCut ? '6 4' : '0';
+      if (l1) {
+        l1.setAttribute('opacity', isLoop ? '0.15' : '1');
+        l1.setAttribute('stroke', cutStroke);
+        l1.setAttribute('stroke-dasharray', cutDash);
+      }
+      if (l2) l2.setAttribute('opacity', isSw ? '0.2' : (isLoop ? '0.15' : '1'));
+      if (l3) l3.setAttribute('opacity', ctx.scenario === 'router' ? '1' : '0.15');
+
+      renderSwitchArpTables();
+    }
+
+    function renderSwitchArpTables() {
+      const box = document.getElementById('switch-arp-tables');
+      if (!box) return;
+      const n = appState.net;
+      if (n.scenario === 'loopback') {
+        box.innerHTML = `<span style="color: var(--tertiary);">Bucle local (lo): el tráfico no sale a ninguna tarjeta física ni pasa por Switch/ARP.</span>`;
+        return;
+      }
+      const swRow = n.macLearned
+        ? `<span style="color: var(--tertiary);">Switch Gi0/1 → AA:BB:CC:10:00:12 (aprendida)</span>`
+        : `<span style="color: var(--on-surface-variant);">Switch tabla MAC: vacía (aún sin tramas)</span>`;
+      const targetIp = n.scenario === 'switch' ? '192.168.10.50' : '192.168.10.1 (GW)';
+      const targetMac = n.scenario === 'switch' ? 'AA:BB:CC:10:00:50' : '00:11:22:RR:01:01';
+      const arpRow = n.arpResolved
+        ? `<span style="color: var(--tertiary);">Caché ARP: ${targetIp} → ${targetMac}</span>`
+        : `<span style="color: var(--data-3);">Caché ARP: pendiente de resolver ${targetIp}</span>`;
+      box.innerHTML = `${swRow}${arpRow}`;
+    }
+
+    function clearEncapHighlights() {
+      ['layer-app', 'layer-trans', 'layer-ip', 'layer-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = 'encap-layer';
+      });
+    }
+
+    function movePacketOrb(x, y, label, visible) {
+      const orb = document.getElementById('packet-orb');
+      if (!orb) return;
+      orb.setAttribute('opacity', visible ? '1' : '0');
+      orb.setAttribute('transform', `translate(${x}, ${y})`);
+      const txt = orb.querySelector('text');
+      if (txt && label) txt.textContent = label;
+    }
+
+    function setJourneyCaption(txt) {
+      const c = document.getElementById('svg-journey-caption');
+      if (c) c.textContent = txt;
+    }
+
+    function getPacketSteps() {
+      const ctx = getNetContext();
+      const steps = [
+        {
+          layer: 'layer-app',
+          orb: [95, 88, 'APP', true],
+          caption: `1. Aplicación prepara "${ctx.payload}\\n" en ASCII.`,
+          log: `1. <strong>Aplicación:</strong> genera la cadena ASCII <code>${escapeHtml(ctx.payload)}\\n</code>.`
+        },
+        {
+          layer: 'layer-trans',
+          orb: [95, 88, ctx.proto, true],
+          caption: `2. Transporte (${ctx.proto}) añade puerto origen 49152 → destino 5050.`,
+          log: `2. <strong>Transporte (${ctx.proto}):</strong> encapsula en ${ctx.proto === 'TCP' ? 'segmento TCP fiable' : 'datagrama UDP'} hacia puerto <code>5050</code>.`
+        },
+        {
+          layer: 'layer-ip',
+          orb: [95, 88, 'IPv4', true],
+          caption: `3. Capa IP añade ${ctx.srcIp} → ${ctx.dstIp} (TTL 64).`,
+          log: `3. <strong>Internet (IPv4):</strong> cabecera <code>${ctx.srcIp} → ${ctx.dstIp}</code>, <code>TTL=64</code>.`
+        }
+      ];
+
+      if (ctx.scenario === 'loopback') {
+        steps.push({
+          layer: 'layer-link',
+          orb: [128, 28, 'LO', true],
+          caption: '4. Bucle local (127.0.0.1): el núcleo entrega localmente aunque el cable esté desconectado.',
+          log: `<strong style="color: var(--tertiary);">4. Bucle local:</strong> 127.0.0.1 no usa medio físico. Funciona incluso con el cable desconectado.`
+        });
+        return steps;
+      }
+
+      if (appState.net.cableCut) {
+        steps.push({
+          layer: 'layer-link',
+          orb: [215, 88, 'ERROR', true],
+          fail: true,
+          caption: '4. Nivel físico caído: enlace Ethernet sin señal (cable desconectado).',
+          log: `<strong style="color: var(--error);">4. Fallo físico (Capa 1):</strong> el enlace hacia el Switch está desconectado. Comprueba indicador de enlace antes de depurar el código C.`
+        });
+        return steps;
+      }
+
+      steps.push({
+        layer: 'layer-link',
+        orb: [265, 88, 'MAC', true],
+        action: () => { appState.net.arpResolved = true; appState.net.macLearned = true; renderSwitchArpTables(); },
+        caption: `4. ARP resuelve MAC destino (${ctx.dstMac}). Switch aprende MAC origen en Gi0/1.`,
+        log: `4. <strong>Enlace / Switch L2:</strong> ARP resuelve el siguiente salto y el Switch aprende <code>${ctx.srcMac}</code> en puerto <code>Gi0/1</code>.`
+      });
+
+      if (ctx.scenario === 'switch') {
+        steps.push({
+          layer: 'layer-link',
+          orb: [825, 88, 'OK', true],
+          caption: '5. Trama entregada al Servidor en la misma subred (192.168.10.50:5050).',
+          log: `<strong style="color: var(--tertiary);">5. Destino alcanzado:</strong> trama entregada al servidor <code>192.168.10.50:5050</code> en la misma VLAN.`
+        });
+      } else {
+        steps.push({
+          layer: 'layer-link',
+          hopUpdate: true,
+          orb: [650, 88, 'TTL-1', true],
+          caption: '5. Router L3 desencapsula trama 1, decrementa TTL=63 y crea trama 2 con nuevas MAC.',
+          log: `<strong style="color: var(--data-3);">5. Paso por Router L3:</strong> IP <code>${ctx.srcIp} → ${ctx.dstIp}</code> se mantiene; <strong>TTL pasa a 63</strong> y las MAC cambian a <code>${ctx.hop2SrcMac} → ${ctx.hop2DstMac}</code>.`
+        });
+        steps.push({
+          layer: 'layer-app',
+          hopUpdate: true,
+          orb: [825, 88, 'OK', true],
+          caption: '6. Servidor remoto (10.20.0.50) desencapsula hasta puerto 5050.',
+          log: `<strong style="color: var(--tertiary);">6. Destino remoto alcanzado:</strong> el servidor en <code>10.20.0.50:5050</code> recibe <code>${escapeHtml(ctx.payload)}\\n</code>.`
+        });
+      }
+      return steps;
+    }
+
+    function applyPacketStep(step) {
+      clearEncapHighlights();
+      const el = document.getElementById(step.layer);
+      if (el) {
+        if (step.fail) el.classList.add('is-blocked');
+        else if (step.hopUpdate) el.classList.add('is-hop-updated');
+        else el.classList.add('is-active');
+      }
+      if (step.hopUpdate) renderEncapStack('after_router');
+      else renderEncapStack();
+      if (typeof step.action === 'function') step.action();
+      if (step.orb) movePacketOrb(step.orb[0], step.orb[1], step.orb[2], step.orb[3]);
+      setJourneyCaption(step.caption);
+      const logBox = document.getElementById('journey-log');
+      if (logBox) {
+        if (appState.net.stepIdx === 1) logBox.innerHTML = '';
+        const div = document.createElement('div');
+        div.innerHTML = step.log;
+        logBox.appendChild(div);
+      }
+    }
+
+    function stepPacketJourney() {
+      const steps = getPacketSteps();
+      if (appState.net.stepIdx >= steps.length) {
+        appState.net.stepIdx = 0;
+      }
+      const current = steps[appState.net.stepIdx];
+      appState.net.stepIdx += 1;
+      applyPacketStep(current);
+    }
+
+    let journeyTimer = null;
+    function runPacketJourney() {
+      if (journeyTimer) clearInterval(journeyTimer);
+      appState.net.stepIdx = 0;
+      const steps = getPacketSteps();
+      stepPacketJourney();
+      journeyTimer = setInterval(() => {
+        if (appState.net.stepIdx >= steps.length) {
+          clearInterval(journeyTimer);
+          journeyTimer = null;
+          return;
+        }
+        stepPacketJourney();
+      }, 520);
+    }
+
+    function resetTab2() {
+      if (journeyTimer) { clearInterval(journeyTimer); journeyTimer = null; }
+      appState.net.arpResolved = false;
+      appState.net.macLearned = false;
+      appState.net.stepIdx = 0;
+      clearEncapHighlights();
+      movePacketOrb(95, 88, '', false);
+      renderEncapStack();
+      renderTopology();
+      setJourneyCaption('Estado: tablas vacías, listo para enviar.');
+      const logBox = document.getElementById('journey-log');
+      if (logBox) logBox.textContent = 'Caché ARP y tabla MAC del Switch limpiadas.';
+    }
+
+    /* =====================================================================
+       PESTAÑA 3: SIMULADOR DEL SERVIDOR INVENTARIO.C
+       ===================================================================== */
+    const C_SOURCE_LINES = [
+      { n: 10, t: `enum { PUERTO = 5050, MAX_LINEA = 48 };` },
+      { n: 11, t: `static int enviar(int fd, const char *mensaje) {` },
+      { n: 12, t: `    size_t pendientes = strlen(mensaje);` },
+      { n: 13, t: `    while (pendientes > 0) {` },
+      { n: 14, t: `        ssize_t enviados = send(fd, mensaje, pendientes, 0);` },
+      { n: 19, t: `        mensaje += enviados; pendientes -= (size_t)enviados;` },
+      { n: 21, t: `    } return 0;` },
+      { n: 24, t: `static int leer_linea(int fd, char linea[MAX_LINEA + 1]) {` },
+      { n: 26, t: `    size_t usados = 0;` },
+      { n: 27, t: `    for (;;) {` },
+      { n: 29, t: `        ssize_t recibidos = recv(fd, &byte, 1, 0);` },
+      { n: 32, t: `        if (recibidos <= 0) return 0;` },
+      { n: 34, t: `        if (byte == '\\n') { linea[usados] = '\\0'; return 1; }` },
+      { n: 38, t: `        if (usados == MAX_LINEA || byte == '\\0') return -1;` },
+      { n: 47, t: `        linea[usados++] = byte;` },
+      { n: 49, t: `}` },
+      { n: 50, t: `static const char *consultar(const char *linea) {` },
+      { n: 52, t: `    if (strlen(linea) != 8 || strncmp(linea, "GET PC", 6) != 0 ||` },
+      { n: 53, t: `        linea[6] < '0' || linea[6] > '9' || linea[7] < '0' || linea[7] > '9')` },
+      { n: 55, t: `        return "ERR FORMATO\\n";` },
+      { n: 56, t: `    if (strcmp(linea + 4, "PC01") == 0) return "OK 4\\n";` },
+      { n: 58, t: `    if (strcmp(linea + 4, "PC02") == 0) return "OK 8\\n";` },
+      { n: 60, t: `    if (strcmp(linea + 4, "PC03") == 0) return "OK DESCONOCIDA\\n";` },
+      { n: 62, t: `    return "ERR NO_EXISTE\\n";` },
+      { n: 64, t: `static void atender(int fd) {` },
+      { n: 67, t: `    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &espera, sizeof espera);` },
+      { n: 72, t: `    int estado = leer_linea(fd, linea);` },
+      { n: 75, t: `    const char *respuesta = estado == 1 ? consultar(linea) : "ERR FORMATO\\n";` },
+      { n: 76, t: `    enviar(fd, respuesta);` },
+      { n: 79, t: `static int servir(int fd, const struct sockaddr_in *direccion) {` },
+      { n: 82, t: `    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &reutilizar, sizeof reutilizar);` },
+      { n: 84, t: `    bind(fd, (const struct sockaddr *)direccion, sizeof *direccion);` },
+      { n: 85, t: `    listen(fd, 8);` },
+      { n: 93, t: `    puts("Escuchando en 127.0.0.1:5050");` },
+      { n: 95, t: `    int cliente = accept(fd, NULL, NULL);` },
+      { n: 102, t: `   atender(cliente); close(cliente);` },
+      { n: 105, t: `static int pedir(int fd, const struct sockaddr_in *dir, const char *pet) {` },
+      { n: 110, t: `    connect(fd, (const struct sockaddr *)dir, sizeof *dir);` },
+      { n: 111, t: `    enviar(fd, pet); enviar(fd, "\\n");` },
+      { n: 115, t: `    if (leer_linea(fd, linea) != 1) return EXIT_FAILURE;` },
+      { n: 119, t: `    puts(linea); return EXIT_SUCCESS;` },
+      { n: 122, t: `int main(int argc, char **argv) {` },
+      { n: 136, t: `    direccion.sin_port = htons(PUERTO);` },
+      { n: 139, t: `    direccion.sin_addr.s_addr = htonl(INADDR_LOOPBACK);` },
+      { n: 140, t: `    int fd = socket(AF_INET, SOCK_STREAM, 0);` }
+    ];
+
+    function renderCCodeViewer(activeLn, modeClass) {
+      const viewer = document.getElementById('c-code-viewer');
+      if (!viewer) return;
+      viewer.innerHTML = C_SOURCE_LINES.map(item => {
+        const cls = item.n === activeLn ? `code-line ${modeClass || 'is-active'}` : 'code-line';
+        return `<div class="${cls}" id="cline-${item.n}"><span class="code-ln">${item.n}</span><span class="code-txt">${escapeHtml(item.t)}</span></div>`;
+      }).join('');
+      if (activeLn) {
+        const target = document.getElementById(`cline-${activeLn}`);
+        if (target && typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    }
+
+    function renderSocketFsm(activeNodes) {
+      const sel = document.getElementById('api-platform');
+      const isWin = sel && sel.value === 'winsock';
+
+      const sSock = document.querySelector('#fsm-s-socket span:first-child');
+      const sClose = document.querySelector('#fsm-s-close span:first-child');
+      const cSock = document.querySelector('#fsm-c-socket span:first-child');
+      const cClose = document.querySelector('#fsm-c-close span:first-child');
+      if (sSock) sSock.textContent = isWin ? '1. WSAStartup() + socket() → SOCKET' : '1. socket(AF_INET, SOCK_STREAM) → fd';
+      if (sClose) sClose.textContent = isWin ? '6. closesocket(cliente_fd)' : '6. close(cliente_fd)';
+      if (cSock) cSock.textContent = isWin ? '1. WSAStartup() + socket() → SOCKET' : '1. socket(AF_INET, SOCK_STREAM)';
+      if (cClose) cClose.textContent = isWin ? '5. closesocket() + WSACleanup()' : '5. puts(linea) · close(fd)';
+
+      const allIds = [
+        'fsm-s-socket', 'fsm-s-bind', 'fsm-s-listen', 'fsm-s-accept', 'fsm-s-rw', 'fsm-s-close',
+        'fsm-c-socket', 'fsm-c-connect', 'fsm-c-send', 'fsm-c-recv', 'fsm-c-close'
+      ];
+      allIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = 'fsm-node';
+        if (activeNodes && activeNodes.done && activeNodes.done.includes(id)) el.classList.add('is-done');
+        if (activeNodes && activeNodes.current && activeNodes.current.includes(id)) el.classList.add('is-current');
+      });
+    }
+
+    function appendTerm(text, cls) {
+      const term = document.getElementById('c-terminal');
+      if (!term) return;
+      const div = document.createElement('div');
+      div.className = `term-line ${cls || 'term-info'}`;
+      div.textContent = text;
+      term.appendChild(div);
+      term.scrollTop = term.scrollHeight;
+    }
+
+    function clearTerminal() {
+      const term = document.getElementById('c-terminal');
+      if (term) term.innerHTML = '';
+      appendTerm('$ gcc -std=c17 -Wall -Wextra -Wpedantic inventario.c -o inventario', 'term-info');
+    }
+
+    function updateCVars(fdListen, fdCli, usados, linea, respuesta, fnLabel) {
+      const a = document.getElementById('var-fd-listen');
+      const b = document.getElementById('var-fd-cli');
+      const c = document.getElementById('var-usados');
+      const d = document.getElementById('var-linea');
+      const e = document.getElementById('var-respuesta');
+      const f = document.getElementById('c-active-fn');
+      if (a) a.textContent = fdListen;
+      if (b) b.textContent = fdCli;
+      if (c) c.textContent = `${usados} / 48`;
+      if (d) d.textContent = JSON.stringify(linea);
+      if (e) e.textContent = respuesta;
+      if (f) f.textContent = fnLabel;
+    }
+
+    function toggleServerState() {
+      appState.cSim.serverRunning = !appState.cSim.serverRunning;
+      const btn = document.getElementById('btn-start-srv');
+      const badge = document.getElementById('srv-listen-badge');
+      const lblS = document.getElementById('lbl-s-sock');
+      const lblCli = document.getElementById('lbl-s-cli');
+
+      if (appState.cSim.serverRunning) {
+        if (btn) btn.innerHTML = `<i data-lucide="square" width="14" height="14" aria-hidden="true"></i> Detener servidor (Ctrl+C)`;
+        if (badge) { badge.className = 'status-chip chip-sage'; badge.textContent = 'Escuchando 127.0.0.1:5050'; }
+        if (lblS) lblS.textContent = 'fd=3';
+        if (lblCli) lblCli.textContent = 'bloqueado en accept()';
+        appendTerm('$ ./inventario servidor', 'term-cmd');
+        appendTerm('Escuchando en 127.0.0.1:5050', 'term-ok');
+        renderCCodeViewer(95, 'is-active');
+        renderSocketFsm({ done: ['fsm-s-socket', 'fsm-s-bind', 'fsm-s-listen'], current: ['fsm-s-accept'] });
+        updateCVars('3', '-', 0, '', '-', 'servir() -> accept()');
+      } else {
+        if (appState.cSim.stepTimer) { clearInterval(appState.cSim.stepTimer); appState.cSim.stepTimer = null; }
+        if (btn) btn.innerHTML = `<i data-lucide="play" width="14" height="14" aria-hidden="true"></i> Arrancar servidor`;
+        if (badge) { badge.className = 'status-chip chip-neutral'; badge.textContent = 'Servidor detenido'; }
+        if (lblS) lblS.textContent = 'fd=-';
+        if (lblCli) lblCli.textContent = 'inactivo';
+        appendTerm('^C SIGINT recibido · socket de escucha cerrado.', 'term-warn');
+        renderCCodeViewer(null);
+        renderSocketFsm({});
+        updateCVars('-', '-', 0, '', '-', 'detenido');
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      persistState();
+    }
+
+    function computeServerResponse(cmd) {
+      if (cmd.length > 48) {
+        return { resp: 'ERR FORMATO', ln: 38, reason: 'usados == MAX_LINEA (48 bytes superados)' };
+      }
+      if (cmd.length !== 8 || !cmd.startsWith('GET PC') || cmd[6] < '0' || cmd[6] > '9' || cmd[7] < '0' || cmd[7] > '9') {
+        return { resp: 'ERR FORMATO', ln: 55, reason: 'no cumple formato GET PCxx (8 chars)' };
+      }
+      const code = cmd.slice(4);
+      if (code === 'PC01') return { resp: 'OK 4', ln: 56, reason: 'coincidencia PC01' };
+      if (code === 'PC02') return { resp: 'OK 8', ln: 58, reason: 'coincidencia PC02' };
+      if (code === 'PC03') return { resp: 'OK DESCONOCIDA', ln: 60, reason: 'coincidencia PC03' };
+      return { resp: 'ERR NO_EXISTE', ln: 62, reason: 'código fuera de inventario' };
+    }
+
+    function buildCTrace(cmd, fragmented) {
+      const outcome = computeServerResponse(cmd);
+      const isOk = outcome.resp.startsWith('OK');
+      const truncated = cmd.slice(0, 48);
+      const steps = [
+        {
+          ln: 140, mode: 'is-active', fn: 'main() · cliente',
+          fsm: { done: ['fsm-s-socket', 'fsm-s-bind', 'fsm-s-listen'], current: ['fsm-s-accept', 'fsm-c-socket'] },
+          vars: ['3', '-', 0, '', '-'],
+          log: `$ ./inventario cliente "${cmd}"`
+        },
+        {
+          ln: 110, mode: 'is-active', fn: 'pedir() -> connect()',
+          fsm: { done: ['fsm-s-socket', 'fsm-s-bind', 'fsm-s-listen', 'fsm-c-socket'], current: ['fsm-c-connect', 'fsm-s-accept'] },
+          vars: ['3', '4', 0, '', '-'],
+          log: `[TCP] Handshake 3 vías completado. accept() devuelve cliente_fd = 4.`
+        },
+        {
+          ln: 111, mode: 'is-active', fn: 'pedir() -> enviar()',
+          fsm: { done: ['fsm-s-socket', 'fsm-s-bind', 'fsm-s-listen', 'fsm-c-socket', 'fsm-c-connect'], current: ['fsm-c-send', 'fsm-s-rw'] },
+          vars: ['3', '4', 0, '', '-'],
+          log: fragmented ? `[RED] Fragmento 1: "GET P" (5 B) → sin LF aún.` : `[RED] Cliente envía "${cmd}\\n".`
+        },
+        {
+          ln: fragmented ? 47 : 34, mode: 'is-active', fn: 'leer_linea(4, linea)',
+          fsm: { done: ['fsm-s-socket', 'fsm-s-bind', 'fsm-s-listen', 'fsm-c-socket', 'fsm-c-connect', 'fsm-c-send'], current: ['fsm-s-rw'] },
+          vars: ['3', '4', Math.min(cmd.length, 48), fragmented ? 'GET P' : truncated, '-'],
+          log: fragmented ? `[RED] Fragmento 2: "C02\\n" → leer_linea() acumula "GET PC02" y añade '\\0'.` : `[SERVIDOR] leer_linea() completa en '\\n' (${Math.min(cmd.length, 48)} bytes).`
+        },
+        {
+          ln: outcome.ln, mode: isOk ? 'is-ok' : 'is-err', fn: `consultar("${truncated}")`,
+          fsm: { done: ['fsm-s-socket', 'fsm-s-bind', 'fsm-s-listen', 'fsm-c-socket', 'fsm-c-connect', 'fsm-c-send'], current: ['fsm-s-rw', 'fsm-c-recv'] },
+          vars: ['3', '4', Math.min(cmd.length, 48), truncated, outcome.resp + '\\n'],
+          log: `[LÓGICA] ${outcome.reason} → prepara "${outcome.resp}\\n".`
+        },
+        {
+          ln: 76, mode: isOk ? 'is-ok' : 'is-err', fn: 'atender() -> enviar()',
+          fsm: { done: ['fsm-s-socket', 'fsm-s-bind', 'fsm-s-listen', 'fsm-c-socket', 'fsm-c-connect', 'fsm-c-send', 'fsm-s-rw'], current: ['fsm-c-recv'] },
+          vars: ['3', '4', Math.min(cmd.length, 48), truncated, outcome.resp + '\\n'],
+          log: outcome.resp,
+          logCls: isOk ? 'term-ok' : 'term-err'
+        },
+        {
+          ln: 102, mode: 'is-active', fn: 'close(cliente) · escucha sigue en fd=3',
+          fsm: { done: ['fsm-s-socket', 'fsm-s-bind', 'fsm-s-listen', 'fsm-s-close', 'fsm-c-socket', 'fsm-c-connect', 'fsm-c-send', 'fsm-c-recv', 'fsm-c-close'], current: ['fsm-s-accept'] },
+          vars: ['3', 'cerrado', 0, '', outcome.resp + '\\n'],
+          log: `[SERVIDOR] close(4) ejecutado. El socket de escucha fd=3 vuelve a accept().`
+        }
+      ];
+      return steps;
+    }
+
+    function executeCStepObj(s) {
+      renderCCodeViewer(s.ln, s.mode);
+      renderSocketFsm(s.fsm);
+      updateCVars(s.vars[0], s.vars[1], s.vars[2], s.vars[3], s.vars[4], s.fn);
+      if (s.log) appendTerm(s.log, s.logCls || (s.log.startsWith('$') ? 'term-cmd' : 'term-info'));
+    }
+
+    function advanceCStep() {
+      const sim = appState.cSim;
+      if (sim.tracePos >= sim.traceQueue.length) {
+        const nextBtn = document.getElementById('btn-next-c-step');
+        if (nextBtn) nextBtn.disabled = true;
+        return;
+      }
+      const step = sim.traceQueue[sim.tracePos++];
+      executeCStepObj(step);
+      if (sim.tracePos >= sim.traceQueue.length) {
+        const nextBtn = document.getElementById('btn-next-c-step');
+        if (nextBtn) nextBtn.disabled = true;
+      }
+    }
+
+    function startCTrace(cmd, fragmented) {
+      if (!appState.cSim.serverRunning) {
+        appendTerm(`$ ./inventario cliente "${cmd}"`, 'term-cmd');
+        appendTerm('consulta: Connection refused (el servidor no está escuchando en 127.0.0.1:5050). Pulsa "Arrancar servidor" primero.', 'term-err');
+        renderCCodeViewer(110, 'is-err');
+        return;
+      }
+      if (appState.cSim.stepTimer) {
+        clearInterval(appState.cSim.stepTimer);
+        appState.cSim.stepTimer = null;
+      }
+      const modeSel = document.getElementById('exec-mode-c');
+      const mode = modeSel ? modeSel.value : 'auto';
+      appState.cSim.traceQueue = buildCTrace(cmd, fragmented);
+      appState.cSim.tracePos = 0;
+
+      const nextBtn = document.getElementById('btn-next-c-step');
+      if (mode === 'manual') {
+        if (nextBtn) nextBtn.disabled = false;
+        advanceCStep();
+      } else {
+        if (nextBtn) nextBtn.disabled = true;
+        advanceCStep();
+        appState.cSim.stepTimer = setInterval(() => {
+          if (appState.cSim.tracePos >= appState.cSim.traceQueue.length) {
+            clearInterval(appState.cSim.stepTimer);
+            appState.cSim.stepTimer = null;
+            return;
+          }
+          advanceCStep();
+        }, 380);
+      }
+    }
+
+    function runClientPreset(cmd) {
+      const inp = document.getElementById('cli-cmd-input');
+      if (inp) inp.value = cmd;
+      startCTrace(cmd, false);
+    }
+
+    function runCustomClientCmd() {
+      const inp = document.getElementById('cli-cmd-input');
+      const cmd = inp ? inp.value : 'GET PC02';
+      startCTrace(cmd, false);
+    }
+
+    function runFragmentedTest() {
+      const inp = document.getElementById('cli-cmd-input');
+      if (inp) inp.value = 'GET PC02';
+      startCTrace('GET PC02', true);
+    }
+
+    /* =====================================================================
+       PESTAÑA 4: SEGURIDAD Y DEPURACIÓN
+       ===================================================================== */
+    function evaluateSecurityScenario() {
+      const bEl = document.getElementById('sec-bind');
+      const oEl = document.getElementById('sec-origin');
+      const tEl = document.getElementById('sec-tls');
+      const fEl = document.getElementById('sec-fault');
+
+      const bindAddr = bEl ? bEl.value : '127.0.0.1';
+      const origin = oEl ? oEl.value : 'local';
+      const tls = tEl ? tEl.value : 'plain';
+      const fault = fEl ? fEl.value : 'none';
+
+      appState.security = { bindAddr, origin, tls, fault };
+
+      /* Determine exact failure layer */
+      let failLayer = 0; // 0 = all pass
+      let failReason = '';
+      let failAction = '';
+
+      if (fault === 'refused') {
+        failLayer = 1;
+        failReason = 'Conexión rechazada (ECONNREFUSED): el proceso servidor no está escuchando en el puerto 5050 o devuelve RST inmediato.';
+        failAction = 'Comprobar primero con <code>ss -ltnp</code> si el proceso está activo y en qué dirección escucha.';
+      } else if (bindAddr === '127.0.0.1' && origin !== 'local') {
+        failLayer = 1;
+        failReason = `Inalcanzable desde ${origin === 'classroom' ? 'PC del aula' : 'Wi-Fi Invitados'}: el servidor solo escucha en bucle local (127.0.0.1:5050).`;
+        failAction = 'En prácticas locales es una protección intencionada (mínima exposición). Para acceso desde el aula habría que vincular a la IP de la subred del aula o 0.0.0.0 con reglas de cortafuegos.';
+      } else if (origin === 'guest') {
+        failLayer = 2;
+        failReason = 'Bloqueado por segmentación / cortafuegos: la red Wi-Fi de Invitados (172.16.99.0/24) no tiene permiso hacia el puerto 5050 interno.';
+        failAction = 'Política correcta según 4.5: los invitados deben quedar aislados del inventario del aula.';
+      } else if (fault === 'timeout') {
+        failLayer = 3;
+        failReason = 'Timeout (ETIMEDOUT / SO_RCVTIMEO): los segmentos se pierden, hay filtrado silencioso (DROP) o el servidor tarda más de 2 s sin responder.';
+        failAction = 'Correlacionar marcas temporales del servidor con una captura acotada para distinguir pérdida en red de bloqueo en aplicación.';
+      } else if (tls === 'tls_bad') {
+        failLayer = 4;
+        failReason = 'Fallo de verificación TLS: el certificado no coincide con la identidad, caducó (revisar reloj del cliente) o proviene de una CA no confiable.';
+        failAction = 'Rechazar la conexión e investigar la cadena de certificados y la hora del sistema. Nunca desactivar la validación TLS.';
+      }
+
+      const layers = [
+        { num: 1, name: 'Escucha local (bind)', desc: `Socket vinculado a ${bindAddr}:5050` },
+        { num: 2, name: 'Red, ruta y cortafuegos', desc: `Origen: ${origin === 'local' ? '127.0.0.1' : (origin === 'classroom' ? 'Subred Aula' : 'VLAN Invitados')}` },
+        { num: 3, name: 'Transporte TCP', desc: 'Handshake SYN / SYN-ACK / ACK y envío de flujo' },
+        { num: 4, name: 'Seguridad de canal (TLS 1.3)', desc: tls === 'plain' ? 'Canal en texto plano (sin cifrado)' : (tls === 'tls_valid' ? 'Certificado válido e integridad/confidencialidad activas' : 'Error en cadena o vigencia del certificado') },
+        { num: 5, name: 'Lógica y autorización de aplicación', desc: 'Validación de gramática GET PCxx y permisos de inventario' }
+      ];
+
+      const listEl = document.getElementById('sec-layers-list');
+      if (listEl) {
+        listEl.innerHTML = layers.map(l => {
+          let cls = 'sec-layer-card';
+          let badge = `<span class="status-chip chip-sage">OK</span>`;
+          if (failLayer === 0) {
+            if (l.num === 4 && tls === 'plain') {
+              cls += ' state-warn';
+              badge = `<span class="status-chip chip-amber">Sin cifrar</span>`;
+            } else {
+              cls += ' state-pass';
+            }
+          } else if (l.num < failLayer) {
+            cls += ' state-pass';
+          } else if (l.num === failLayer) {
+            cls += ' state-fail';
+            badge = `<span class="status-chip chip-error">FALLO EN CAPA ${l.num}</span>`;
+          } else {
+            cls += ' state-skip';
+            badge = `<span class="status-chip chip-neutral">No alcanzada</span>`;
+          }
+          return `
+            <div class="${cls}">
+              <div class="layer-num">${l.num}</div>
+              <div>
+                <strong style="font-size: 0.92rem;">${l.name}</strong>
+                <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">${l.desc}</div>
+              </div>
+              ${badge}
+            </div>
+          `;
+        }).join('');
+      }
+
+      const verdictChip = document.getElementById('sec-verdict-chip');
+      const recEl = document.getElementById('sec-recommendation');
+      if (verdictChip) {
+        if (failLayer === 0 && tls === 'tls_valid') {
+          verdictChip.className = 'status-chip chip-sage';
+          verdictChip.textContent = 'Conexión segura (TLS 1.3)';
+        } else if (failLayer === 0) {
+          verdictChip.className = 'status-chip chip-amber';
+          verdictChip.textContent = 'Conexión sin cifrado';
+        } else {
+          verdictChip.className = 'status-chip chip-error';
+          verdictChip.textContent = `Bloqueo / fallo en Capa ${failLayer}`;
+        }
+      }
+      if (recEl) {
+        if (failLayer === 0) {
+          recEl.innerHTML = tls === 'plain'
+            ? `<strong style="color: var(--data-3);">Advertencia de confidencialidad:</strong> la consulta funciona, pero viaja legible en red. Activa TLS 1.3 si sale de bucle local.`
+            : `<strong style="color: var(--tertiary);">Canal verificado:</strong> TLS 1.3 protege confidencialidad e integridad en tránsito; la aplicación valida además gramática y roles.`;
+        } else {
+          recEl.innerHTML = `<strong style="color: var(--error);">Diagnóstico (Capa ${failLayer}):</strong> ${failReason}<br><span style="color: var(--on-surface-variant); display: inline-block; margin-top: 4px;">Acción recomendada: ${failAction}</span>`;
+        }
+      }
+
+      /* ss -ltnp output */
+      const ssEl = document.getElementById('sec-ss-output');
+      if (ssEl) {
+        if (fault === 'refused') {
+          ssEl.textContent = [
+            '$ ss -ltnp | grep 5050',
+            '(Sin resultados: ningún proceso escuchando en el puerto 5050)'
+          ].join('\n');
+        } else {
+          const listenAddr = bindAddr === '127.0.0.1' ? '127.0.0.1:5050' : '0.0.0.0:5050';
+          const note = bindAddr === '0.0.0.0'
+            ? '# ATENCIÓN: 0.0.0.0 expone el servicio en TODAS las interfaces IPv4 locales'
+            : '# Seguro en desarrollo local: solo accesible desde la propia máquina';
+          ssEl.textContent = [
+            '$ ss -ltnp | grep 5050',
+            `LISTEN  0  8  ${listenAddr}  0.0.0.0:*  users:(("inventario",pid=1042,fd=3))`,
+            note
+          ].join('\n');
+        }
+      }
+
+      /* Wireshark view */
+      const wireEl = document.getElementById('sec-wireshark-output');
+      const wireBadge = document.getElementById('sec-wire-badge');
+      if (wireEl && wireBadge) {
+        if (failLayer > 0 && failLayer <= 3) {
+          wireBadge.className = 'status-chip chip-error';
+          wireBadge.textContent = 'Sin sesión establecida';
+          wireEl.textContent = fault === 'refused'
+            ? `TCP 49152 → 5050 [SYN]\nTCP 5050 → 49152 [RST, ACK]  ← Rechazo inmediato`
+            : `TCP 49152 → 5050 [SYN]\nTCP 49152 → 5050 [SYN] (Retransmisión · sin respuesta)`;
+        } else if (tls === 'plain') {
+          wireBadge.className = 'status-chip chip-amber';
+          wireBadge.textContent = 'Texto plano visible';
+          wireEl.textContent = `IP ${origin === 'local' ? '127.0.0.1' : '192.168.10.25'}:49152 → ${bindAddr}:5050\nPayload TCP legible: "GET PC02\\n"\nRespuesta TCP legible: "OK 8\\n"`;
+        } else if (tls === 'tls_valid') {
+          wireBadge.className = 'status-chip chip-sage';
+          wireBadge.textContent = 'Cifrado TLS 1.3';
+          wireEl.textContent = `IP ${origin === 'local' ? '127.0.0.1' : '192.168.10.25'}:49152 → ${bindAddr}:5050\nTLSv1.3 Client Hello / Server Certificate\nApplication Data: [Cifrado AES-GCM · 39 bytes] (solo se ven IP, puertos y tiempos)`;
+        } else {
+          wireBadge.className = 'status-chip chip-error';
+          wireBadge.textContent = 'TLS Alert';
+          wireEl.textContent = `TLSv1.3 Server Certificate\nTLSv1.3 Alert (Level: Fatal, Description: Unknown CA / Certificate Expired)`;
+        }
+      }
+
+      /* Audit log */
+      const auditEl = document.getElementById('sec-audit-output');
+      if (auditEl) {
+        const ts = '2026-12-17T10:15:02Z';
+        const src = origin === 'local' ? '127.0.0.1' : (origin === 'classroom' ? '192.168.10.25' : '172.16.99.40');
+        const res = failLayer === 0 ? 'OK_200 (2 ms)' : `DENY_CAPA_${failLayer}`;
+        auditEl.textContent = `ts=${ts} origen=${src} bind=${bindAddr}:5050 tls=${tls} op=GET_PC02 resultado=${res}\n(Sin secretos ni credenciales en el registro)`;
+      }
+
+      persistState();
+    }
+
+    function resetTab4() {
+      const b = document.getElementById('sec-bind'); if (b) b.value = '127.0.0.1';
+      const o = document.getElementById('sec-origin'); if (o) o.value = 'local';
+      const t = document.getElementById('sec-tls'); if (t) t.value = 'tls_valid';
+      const f = document.getElementById('sec-fault'); if (f) f.value = 'none';
+      evaluateSecurityScenario();
+    }
+
+    /* =====================================================================
+       UTILIDADES E INICIALIZACIÓN
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (typeof saved.activeTab === 'number' && saved.activeTab >= 1 && saved.activeTab <= 4) {
+              appState.activeTab = saved.activeTab;
+            }
+            if (saved.raceMode) {
+              appState.race.mode = saved.raceMode;
+              const sel = document.getElementById('mutex-mode');
+              if (sel) sel.value = saved.raceMode;
+            }
+            if (saved.netScenario) {
+              appState.net.scenario = saved.netScenario;
+              const ns = document.getElementById('net-scenario');
+              if (ns) ns.value = saved.netScenario;
+            }
+            if (saved.netProto) {
+              appState.net.proto = saved.netProto;
+              const np = document.getElementById('net-proto');
+              if (np) np.value = saved.netProto;
+            }
+            if (saved.security) {
+              const b = document.getElementById('sec-bind'); if (b && saved.security.bindAddr) b.value = saved.security.bindAddr;
+              const o = document.getElementById('sec-origin'); if (o && saved.security.origin) o.value = saved.security.origin;
+              const t = document.getElementById('sec-tls'); if (t && saved.security.tls) t.value = saved.security.tls;
+              const f = document.getElementById('sec-fault'); if (f && saved.security.fault) f.value = saved.security.fault;
+            }
+          }
+        }
+      } catch (e) {
+        /* Continuar con estado por defecto */
+      }
+
+      /* Render inicial de las 4 pestañas */
+      renderForkArena();
+      updatePipeState();
+      resetRaceDemo();
+      renderEncapStack();
+      renderTopology();
+      renderCCodeViewer(null);
+      renderSocketFsm({});
+      clearTerminal();
+      evaluateSecurityScenario();
+      switchTab(appState.activeTab);
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
