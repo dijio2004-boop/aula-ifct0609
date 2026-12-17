@@ -1667,6 +1667,54 @@ export const resources = [
     "url": "https://www.youtube.com/watch?v=joA061BiwRA"
   },
   {
+    "id": "uf1288-estudio-presentacion-test-a",
+    "title": "Presentación de repaso · Test A",
+    "description": "Apoyo visual sobre procesos, hilos y comunicación entre procesos. Material aportado por José Moreno López.",
+    "original": "Presentacion_UF1288_Test_A.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "PDF",
+    "url": "materiales/UF1288/Presentacion_UF1288_Test_A.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-estudio-guia-test-d",
+    "title": "Guía de estudio · Test D",
+    "description": "Conceptos y ejemplos sobre seguridad de las comunicaciones. Material aportado por José Moreno López.",
+    "original": "UF1288_Test_D_Manual_estudio_Alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "PDF",
+    "url": "materiales/UF1288/UF1288_Test_D_Manual_estudio_Alumnado.pdf",
+    "preview": true
+  },
+  {
+    "id": "uf1288-estudio-mapa-arquitectura-linux",
+    "title": "Mapa de arquitectura de comunicaciones en Linux",
+    "description": "Esquema visual de la arquitectura de comunicaciones. Material aportado por José Moreno López.",
+    "original": "Mapa_de_arquitectura_UF1288_Linux.png",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "PNG",
+    "url": "materiales/UF1288/Mapa_de_arquitectura_UF1288_Linux.png",
+    "preview": false
+  },
+  {
+    "id": "uf1288-estudio-laboratorio-visual",
+    "title": "Laboratorio visual · Servicios de comunicaciones",
+    "description": "Simulador interactivo sobre concurrencia, encapsulación, sockets y seguridad. Material aportado por José Moreno López.",
+    "original": "Laboratorio_Visual_UF1288_Servicios_de_Comunicaciones.html",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "manuales",
+    "format": "HTML",
+    "url": "materiales/UF1288/Laboratorio_Visual_UF1288_Servicios_de_Comunicaciones.html",
+    "preview": false
+  },
+  {
     "id": "uf1288-estudio-presentacion-manual",
     "title": "Presentación · Manual de la UF1288",
     "description": "Material de apoyo para el estudio de la UF1288. Material aportado por José Moreno López.",
