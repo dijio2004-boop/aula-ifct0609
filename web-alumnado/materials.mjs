@@ -1677,6 +1677,16 @@ export const resources = [
     "url": "https://www.youtube.com/watch?v=LyVzThqrmew"
   },
   {
+    "id": "uf1288-video-poh69axkvc4",
+    "title": "TODAS las formas de ROBARTE una CONTRASEÑA explicadas en 11 minutos",
+    "description": "Recurso de YouTube sobre seguridad de las contraseñas.",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "videos",
+    "format": "YouTube",
+    "url": "https://www.youtube.com/watch?v=Poh69axkvC4"
+  },
+  {
     "id": "uf1288-estudio-presentacion-test-a",
     "title": "Presentación de repaso · Test A",
     "description": "Apoyo visual sobre procesos, hilos y comunicación entre procesos. Material aportado por José Moreno López.",
