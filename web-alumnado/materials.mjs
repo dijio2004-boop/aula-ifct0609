@@ -1667,6 +1667,16 @@ export const resources = [
     "url": "https://www.youtube.com/watch?v=joA061BiwRA"
   },
   {
+    "id": "uf1288-video-lyvzthqrmew",
+    "title": "Todos Los Tipos De Redes Explicados En 16 Minutos",
+    "description": "Recurso de YouTube sobre tipos de redes.",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "videos",
+    "format": "YouTube",
+    "url": "https://www.youtube.com/watch?v=LyVzThqrmew"
+  },
+  {
     "id": "uf1288-estudio-presentacion-test-a",
     "title": "Presentación de repaso · Test A",
     "description": "Apoyo visual sobre procesos, hilos y comunicación entre procesos. Material aportado por José Moreno López.",
