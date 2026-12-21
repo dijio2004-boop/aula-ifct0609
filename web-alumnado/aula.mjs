@@ -249,11 +249,34 @@ function normalized(text) {
   return text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('_', ' ');
 }
 
-const scopedResources = resources.map(resource => {
+function groupEditions(items) {
+  const key = item => JSON.stringify([item.role, item.module, item.unit, item.kind,
+    item.title.replace(/\s*·\s*(Word|PDF|DOCX)$/i, '').trim(), item.url.replace(/\.(pdf|docx)$/i, '')]);
+  const documents = new Map();
+  for (const item of items) {
+    if (!['PDF','DOCX'].includes(item.format)) continue;
+    const id = key(item);
+    if (!documents.has(id)) documents.set(id, []);
+    documents.get(id).push(item);
+  }
+  const combined = new Map();
+  const hidden = new Set();
+  for (const group of documents.values()) {
+    if (group.length !== 2) continue;
+    const pdf = group.find(x => x.format === 'PDF');
+    const word = group.find(x => x.format === 'DOCX');
+    if (!pdf || !word || (pdf.wordUrl && pdf.wordUrl !== word.url)) continue;
+    combined.set(pdf, {...pdf, wordUrl: word.url, wordOriginal: word.original});
+    hidden.add(word);
+  }
+  return items.filter(x => !hidden.has(x)).map(x => combined.get(x) || x);
+}
+
+const scopedResources = groupEditions(resources).map(resource => {
   const scope = scopes.find(item => item.id === resource.module);
   const unit = scope.units.find(item => item.id === resource.unit);
   const searchable = normalized([
-    resource.title, resource.description, resource.original, resource.format, resource.wordUrl ? "Word DOCX" : "", scope.id, scope.title,
+    resource.title, resource.description, resource.original, resource.wordOriginal, resource.format, resource.wordUrl ? "Word DOCX" : "", scope.id, scope.title,
     unit?.id, unit?.title, types[resource.kind].plural,
   ].filter(Boolean).join(' '));
   return { ...resource, searchable };
@@ -269,14 +292,17 @@ function resourceCard(resource) {
   const scope = escapeHtml(resource.unit || (resource.module === organization.id ? organization.title : resource.module));
   const title = escapeHtml(resource.title);
   const action = resource.preview ? 'Ver' : (resource.format === 'ZIP' ? 'Abrir archivos' : 'Abrir');
+  const pdfDownload = resource.wordUrl && resource.format === 'PDF'
+    ? '<a class="action" style="padding:6px 9px;border:1px solid currentColor;border-radius:7px" href="' + escapeHtml(resource.url) + '" download aria-label="Descargar PDF: ' + title + '">↓ PDF</a>'
+    : '';
   const word = resource.wordUrl
-    ? '<a class="action" href="' + escapeHtml(resource.wordUrl) + '" download aria-label="Descargar Word: ' + title + '">Word</a>'
+    ? '<a class="action" style="padding:6px 9px;border:1px solid currentColor;border-radius:7px" href="' + escapeHtml(resource.wordUrl) + '" download aria-label="Descargar Word: ' + title + '">↓ Word</a>'
     : '';
   return '<article class="resource"><div class="resource-head"><span class="kind ' + resource.kind + '">' + icon(type.icon) + type.label +
     '</span><span class="format">' + format + '</span></div><h2><a' + destination + open + '>' + title + '</a></h2>' +
     (resource.description ? '<p>' + escapeHtml(resource.description) + '</p>' : '') +
-    '<div class="resource-foot"><span class="scope">' + scope + '</span><a class="action"' + destination + open +
-    ' aria-label="' + action + ': ' + title + '">' + (resource.wordUrl ? 'PDF' : action) + '</a>' + word + '</div></article>';
+    '<div class="resource-foot" style="flex-wrap:wrap"><span class="scope">' + scope + '</span><a class="action"' + destination + open +
+    ' aria-label="' + action + ': ' + title + '">' + action + '</a>' + pdfDownload + word + '</div></article>';
 }
 
 function renderResults() {
