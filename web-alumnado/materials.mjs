@@ -1699,6 +1699,26 @@ export const resources = [
     "url": "https://www.youtube.com/watch?v=Poh69axkvC4"
   },
   {
+    "id": "uf1288-video-pltyf-btluu",
+    "title": "Domina las estructuras en C [STRUCT]",
+    "description": "Repaso de struct en C para agrupar los datos de un equipo del inventario.",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "videos",
+    "format": "YouTube",
+    "url": "https://www.youtube.com/watch?v=plTYF-btLuU"
+  },
+  {
+    "id": "uf1288-video-9ifwapfxpu0",
+    "title": "Las 8 estructuras de datos que todo programador usa (pero nadie explica bien)",
+    "description": "Repaso de estructuras de datos para organizar la información que gestiona un servicio.",
+    "module": "MF0964_3",
+    "unit": "UF1288",
+    "kind": "videos",
+    "format": "YouTube",
+    "url": "https://www.youtube.com/watch?v=9ifwAPFxpu0"
+  },
+  {
     "id": "uf1288-estudio-presentacion-test-a",
     "title": "Presentación de repaso · Test A",
     "description": "Apoyo visual sobre procesos, hilos y comunicación entre procesos. Material aportado por José Moreno López.",
