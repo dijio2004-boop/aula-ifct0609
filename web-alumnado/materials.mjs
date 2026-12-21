@@ -1038,6 +1038,18 @@ export const resources = [
     "preview": true
   },
   {
+    "id": "uf1286-practica-filtro-inventario-en-c-alumnado",
+    "title": "Práctica individual · Filtrar el inventario de equipos en C",
+    "description": "Filtra equipos activos con 8 GB de RAM o más, registra las pruebas e identifica tres conceptos de C.",
+    "original": "UF1286_Practica_Filtro_inventario_en_C_Alumnado.pdf",
+    "module": "MF0964_3",
+    "unit": "UF1286",
+    "kind": "ejercicios",
+    "format": "PDF",
+    "url": "materiales/UF1286/uf1286-practica-filtro-inventario-en-c-alumnado.pdf",
+    "preview": true
+  },
+  {
     "id": "inventario-equipos-componentes-c-uf1286",
     "title": "Inventario de equipos y componentes en C",
     "description": "Práctica de inventario de equipos y componentes en C para el alumnado.",
