@@ -2139,6 +2139,19 @@ export const resources = [
     "preview": false
   },
   {
+  "id": "uf1289-fundamentos-teoricos",
+  "title": "Fundamentos teóricos · Manual principal",
+  "description": "31 páginas y 28 capítulos sobre orientación a objetos, componentes y UML. Material docente provisional sin ejemplos ni ejercicios.",
+  "original": "UF1289_Fundamentos_teoricos.pdf",
+  "module": "MF0965_3",
+  "unit": "UF1289",
+  "kind": "manuales",
+  "format": "PDF",
+  "url": "materiales/UF1289/UF1289_Fundamentos_teoricos.pdf",
+  "wordUrl": "materiales/UF1289/UF1289_Fundamentos_teoricos.docx",
+  "preview": true
+},
+  {
     "id": "uf1289-04_glosario-docx",
     "title": "04 · Glosario de 120 conceptos",
     "description": "Diseño de software con Java. Documento editable.",
