@@ -1,4 +1,14 @@
 export const resources = [
+  {
+    "id": "uf1289-video-qfohefjuowg",
+    "title": "Vídeo de apoyo a la UF1289",
+    "description": "Diseño de elementos software con tecnologías basadas en componentes.",
+    "module": "MF0965_3",
+    "unit": "UF1289",
+    "kind": "videos",
+    "format": "YouTube",
+    "url": "https://www.youtube.com/watch?v=QfOHeFjUOwg"
+  },
 
   {
     "id": "uf1286-bittest6-zip",
