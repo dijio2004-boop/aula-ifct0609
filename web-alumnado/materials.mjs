@@ -8,7 +8,7 @@ export const resources = [
     "original": "Bit_Test_6_UF1286.zip",
     "format": "ZIP",
     "title": "Bit_Test 6.0 · Generador de test interactivos de repaso",
-    "description": "12 test de UF1286 para practicar con autocorrección. Extrae el ZIP y abre el programa con Python 3. Aportación de Jorge Cuenca Sánchez.",
+    "description": "12 test de UF1286 para practicar con autocorrección. Extrae el ZIP y abre el programa con Python 3. Realizado por: Jorge Cuenca Sánchez.",
     "url": "materiales/Bit_Test_6/Bit_Test_6_UF1286.zip",
     "preview": false
   },
@@ -33,7 +33,7 @@ export const resources = [
     "original": "Bit_Test_6_UF1287.zip",
     "format": "ZIP",
     "title": "Bit_Test 6.0 · Generador de test interactivos de repaso",
-    "description": "8 test de UF1287 para practicar con autocorrección. Extrae el ZIP y abre el programa con Python 3. Aportación de Jorge Cuenca Sánchez.",
+    "description": "8 test de UF1287 para practicar con autocorrección. Extrae el ZIP y abre el programa con Python 3. Realizado por: Jorge Cuenca Sánchez.",
     "url": "materiales/Bit_Test_6/Bit_Test_6_UF1287.zip",
     "preview": false
   },
@@ -58,7 +58,7 @@ export const resources = [
     "original": "Bit_Test_6_UF1288.zip",
     "format": "ZIP",
     "title": "Bit_Test 6.0 · Generador de test interactivos de repaso",
-    "description": "13 test de UF1288 para practicar con autocorrección. Extrae el ZIP y abre el programa con Python 3. Aportación de Jorge Cuenca Sánchez.",
+    "description": "13 test de UF1288 para practicar con autocorrección. Extrae el ZIP y abre el programa con Python 3. Realizado por: Jorge Cuenca Sánchez.",
     "url": "materiales/Bit_Test_6/Bit_Test_6_UF1288.zip",
     "preview": false
   },
@@ -83,7 +83,7 @@ export const resources = [
     "original": "Bit_Test_6_UF1289.zip",
     "format": "ZIP",
     "title": "Bit_Test 6.0 · Generador de test interactivos de repaso",
-    "description": "18 test de UF1289 para practicar con autocorrección. Extrae el ZIP y abre el programa con Python 3. Aportación de Jorge Cuenca Sánchez.",
+    "description": "18 test de UF1289 para practicar con autocorrección. Extrae el ZIP y abre el programa con Python 3. Realizado por: Jorge Cuenca Sánchez.",
     "url": "materiales/Bit_Test_6/Bit_Test_6_UF1289.zip",
     "preview": false
   },
