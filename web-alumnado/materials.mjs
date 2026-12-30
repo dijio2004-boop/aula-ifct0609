@@ -1,5 +1,30 @@
 export const resources = [
   {
+    "module": "MF0965_3",
+    "unit": "UF1289",
+    "format": "PDF",
+    "preview": true,
+    "id": "uf1289-batalla-completa",
+    "kind": "ejercicios",
+    "original": "UF1289_Batalla_del_Codigo_con_soluciones.pdf",
+    "url": "materiales/UF1289/UF1289_Batalla_del_Codigo_con_soluciones.pdf",
+    "title": "La batalla del código · Juego completo con soluciones",
+    "description": "Juego de Adelaida Salces. Incluye la guía docente, las cuatro rondas y el solucionario. Anexo de clase con las pizarras, el programa Java y los filtros."
+  },
+  {
+    "module": "MF0965_3",
+    "unit": "UF1289",
+    "format": "PDF",
+    "preview": true,
+    "id": "uf1289-pizarra5",
+    "kind": "infografias",
+    "original": "UF1289_Pizarra_5.pdf",
+    "url": "materiales/UF1289/UF1289_Pizarra_5.pdf",
+    "pngUrl": "materiales/UF1289/UF1289_Pizarra_5.png",
+    "title": "Pizarra 5 · ¿Qué equipos pasan el filtro?",
+    "description": "La batalla del código. Corrección paso a paso del bucle en Java para seleccionar equipos activos con al menos 8 GB de RAM."
+  },
+  {
     "id": "uf1289-video-qfohefjuowg",
     "title": "Vídeo de apoyo a la UF1289",
     "description": "Diseño de elementos software con tecnologías basadas en componentes.",

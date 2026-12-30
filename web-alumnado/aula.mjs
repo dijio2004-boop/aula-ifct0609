@@ -1,5 +1,5 @@
 import { modules, scopes, organization, types } from './course.mjs';
-import { resources } from './materials.mjs?v=uf1289-cfb06c6';
+import { resources } from './materials.mjs?v=batalla16';
 import { renderLearning } from './aprendizaje.mjs?v=tarjetas-226c179';
 
 const icons = {
@@ -284,7 +284,7 @@ const scopedResources = groupEditions(resources).map(resource => {
 
 function resourceCard(resource) {
   const type = types[resource.kind];
-  const format = escapeHtml(resource.wordUrl ? resource.format + " · DOCX" : resource.format);
+  const format = escapeHtml(resource.pngUrl ? "PDF · PNG" : resource.wordUrl ? resource.format + " · DOCX" : resource.format);
   const destination = ' href="' + escapeHtml(resource.url) + '"';
   const open = resource.preview
     ? ' data-preview="' + resource.id + '"'
@@ -292,9 +292,10 @@ function resourceCard(resource) {
   const scope = escapeHtml(resource.unit || (resource.module === organization.id ? organization.title : resource.module));
   const title = escapeHtml(resource.title);
   const action = resource.preview ? 'Ver' : (resource.format === 'ZIP' ? 'Abrir archivos' : 'Abrir');
-  const pdfDownload = resource.wordUrl && resource.format === 'PDF'
+  const pdfDownload = (resource.pngUrl || resource.wordUrl) && resource.format === 'PDF'
     ? '<a class="action" style="padding:6px 9px;border:1px solid currentColor;border-radius:7px" href="' + escapeHtml(resource.url) + '" download aria-label="Descargar PDF: ' + title + '">↓ PDF</a>'
     : '';
+  const pngLink = resource.pngUrl ? '<a class="action" style="padding:6px 9px;border:1px solid currentColor;border-radius:7px" href="' + escapeHtml(resource.pngUrl) + '" download aria-label="Descargar PNG: ' + title + '">↓ PNG</a>' : '';
   const word = resource.wordUrl
     ? '<a class="action" style="padding:6px 9px;border:1px solid currentColor;border-radius:7px" href="' + escapeHtml(resource.wordUrl) + '" download aria-label="Descargar Word: ' + title + '">↓ Word</a>'
     : '';
@@ -302,7 +303,7 @@ function resourceCard(resource) {
     '</span><span class="format">' + format + '</span></div><h2><a' + destination + open + '>' + title + '</a></h2>' +
     (resource.description ? '<p>' + escapeHtml(resource.description) + '</p>' : '') +
     '<div class="resource-foot" style="flex-wrap:wrap"><span class="scope">' + scope + '</span><a class="action"' + destination + open +
-    ' aria-label="' + action + ': ' + title + '">' + action + '</a>' + pdfDownload + word + '</div></article>';
+    ' aria-label="' + action + ': ' + title + '">' + action + '</a>' + pdfDownload + pngLink + word + '</div></article>';
 }
 
 function renderResults() {
