@@ -9,7 +9,7 @@ export const resources = [
     "original": "UF1289_Batalla_del_Codigo_con_soluciones.pdf",
     "url": "materiales/UF1289/UF1289_Batalla_del_Codigo_con_soluciones.pdf",
     "title": "La batalla del código · Juego completo con soluciones",
-    "description": "Juego de Adelaida Salces. Incluye la guía docente, las cuatro rondas y el solucionario. Anexo de clase con las pizarras, el programa Java y los filtros."
+    "description": "Realizado por Adelaida Salces Luque. Incluye la guía docente, las cuatro rondas y el solucionario. Anexo de clase con las pizarras, el programa Java y los filtros."
   },
   {
     "module": "MF0965_3",
